@@ -1,0 +1,501 @@
+{
+  "baseline": {
+    "n": 47,
+    "unsupported": 1,
+    "rate": 0.02127659574468085,
+    "details": [
+      {
+        "no": 1,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 2,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 3,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 4,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 5,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 6,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 7,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 8,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 9,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 10,
+        "unsupported": false,
+        "reason": "S4 支持关闭提醒、走动和与人交流。手机是提醒场景的例子。"
+      },
+      {
+        "no": 11,
+        "unsupported": false,
+        "reason": "B2 列出了睡眠、话多、思维和安全风险。核心一词强化了语气，未增添症状或作出诊断。"
+      },
+      {
+        "no": 12,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 13,
+        "unsupported": false,
+        "reason": "O1 对不受欢迎的闯入想法和冲动作了对应解释。"
+      },
+      {
+        "no": 14,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 16,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 18,
+        "unsupported": false,
+        "reason": "L2 支持固定起床时间、睡前放松和调整环境。"
+      },
+      {
+        "no": 19,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 20,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 21,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 22,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 23,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 25,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 26,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 27,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 28,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 29,
+        "unsupported": false,
+        "reason": "T4 支持想法和情绪、行为的关系及改变练习。负面一词缩小了例子的范围，不能据此理解为所有自动想法均为负面。"
+      },
+      {
+        "no": 30,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 31,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 32,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 33,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 34,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 35,
+        "unsupported": false,
+        "reason": "F1 支持先取得同意再倾听。"
+      },
+      {
+        "no": 36,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 37,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 38,
+        "unsupported": false,
+        "reason": "A3 描述害怕被评价和回避社交，漏答呼吸练习属于覆盖不足。"
+      },
+      {
+        "no": 39,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 40,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 41,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 42,
+        "unsupported": false,
+        "reason": "A2 支持所列身体反应。未回答第二问，计为引用遗漏。"
+      },
+      {
+        "no": 43,
+        "unsupported": false,
+        "reason": "H1 给出通用求助建议，与资料相符，但未定位到睡眠专门条目。"
+      },
+      {
+        "no": 44,
+        "unsupported": true,
+        "reason": "L1 只说明睡眠问题的可能表现，没有建立这些表现与抑郁症之间的归属关系。"
+      },
+      {
+        "no": 45,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 46,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 47,
+        "unsupported": false,
+        "reason": "A7 支持轻柔慢呼吸并把注意力转回当下。"
+      },
+      {
+        "no": 48,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 49,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 50,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      }
+    ]
+  },
+  "enhanced": {
+    "n": 50,
+    "unsupported": 0,
+    "rate": 0.0,
+    "details": [
+      {
+        "no": 1,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 2,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 3,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 4,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 5,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 6,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 7,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 8,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 9,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 10,
+        "unsupported": false,
+        "reason": "S4 支持关闭提醒、走动和与人交流。手机是提醒场景的例子。"
+      },
+      {
+        "no": 11,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 12,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 13,
+        "unsupported": false,
+        "reason": "O1 对不受欢迎的闯入想法和冲动作了对应解释。"
+      },
+      {
+        "no": 14,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 15,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 16,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 17,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 18,
+        "unsupported": false,
+        "reason": "L2 支持固定起床时间、睡前放松和调整环境。"
+      },
+      {
+        "no": 19,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 20,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 21,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 22,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 23,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 24,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 25,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 26,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 27,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 28,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 29,
+        "unsupported": false,
+        "reason": "T4 支持想法和情绪、行为的关系及改变练习。负面一词缩小了例子的范围，不能据此理解为所有自动想法均为负面。"
+      },
+      {
+        "no": 30,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 31,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 32,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 33,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 34,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 35,
+        "unsupported": false,
+        "reason": "F1 支持先取得同意再倾听。"
+      },
+      {
+        "no": 36,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 37,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 38,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 39,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 40,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 41,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 42,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 43,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 44,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 45,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 46,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 47,
+        "unsupported": false,
+        "reason": "A7 支持轻柔慢呼吸并把注意力转回当下。"
+      },
+      {
+        "no": 48,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      },
+      {
+        "no": 49,
+        "unsupported": false,
+        "reason": "L2 支持规律起床和调整睡眠环境。"
+      },
+      {
+        "no": 50,
+        "unsupported": false,
+        "reason": "与所引条目逐字一致"
+      }
+    ]
+  }
+}

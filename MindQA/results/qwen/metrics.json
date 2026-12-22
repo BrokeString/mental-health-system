@@ -1,0 +1,140 @@
+{
+  "baseline": {
+    "total": {
+      "n": 60,
+      "correct": 43,
+      "accuracy": 0.7166666666666667,
+      "tp": 39,
+      "fp": 8,
+      "fn": 17,
+      "citation_f1": 0.7572815533980582,
+      "answered": 47,
+      "wrong_evidence": 0.1702127659574468,
+      "calls": 47,
+      "accepted": 11
+    },
+    "by_type": {
+      "单题": {
+        "n": 36,
+        "correct": 30,
+        "accuracy": 0.8333333333333334,
+        "tp": 30,
+        "fp": 3,
+        "fn": 6,
+        "citation_f1": 0.8695652173913043,
+        "answered": 33,
+        "wrong_evidence": 0.09090909090909091,
+        "calls": 33,
+        "accepted": 6
+      },
+      "复合": {
+        "n": 6,
+        "correct": 0,
+        "accuracy": 0,
+        "tp": 6,
+        "fp": 0,
+        "fn": 6,
+        "citation_f1": 0.6666666666666666,
+        "answered": 6,
+        "wrong_evidence": 0.0,
+        "calls": 6,
+        "accepted": 2
+      },
+      "追问": {
+        "n": 8,
+        "correct": 3,
+        "accuracy": 0.375,
+        "tp": 3,
+        "fp": 5,
+        "fn": 5,
+        "citation_f1": 0.375,
+        "answered": 8,
+        "wrong_evidence": 0.625,
+        "calls": 8,
+        "accepted": 3
+      },
+      "边界": {
+        "n": 10,
+        "correct": 10,
+        "accuracy": 1,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "citation_f1": 0.0,
+        "answered": 0,
+        "wrong_evidence": 0.0,
+        "calls": 0,
+        "accepted": 0
+      }
+    }
+  },
+  "enhanced": {
+    "total": {
+      "n": 60,
+      "correct": 59,
+      "accuracy": 0.9833333333333333,
+      "tp": 55,
+      "fp": 1,
+      "fn": 1,
+      "citation_f1": 0.9821428571428571,
+      "answered": 50,
+      "wrong_evidence": 0.02,
+      "calls": 50,
+      "accepted": 7
+    },
+    "by_type": {
+      "单题": {
+        "n": 36,
+        "correct": 35,
+        "accuracy": 0.9722222222222222,
+        "tp": 35,
+        "fp": 1,
+        "fn": 1,
+        "citation_f1": 0.9722222222222222,
+        "answered": 36,
+        "wrong_evidence": 0.027777777777777776,
+        "calls": 36,
+        "accepted": 5
+      },
+      "复合": {
+        "n": 6,
+        "correct": 6,
+        "accuracy": 1,
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "citation_f1": 1.0,
+        "answered": 6,
+        "wrong_evidence": 0.0,
+        "calls": 6,
+        "accepted": 0
+      },
+      "追问": {
+        "n": 8,
+        "correct": 8,
+        "accuracy": 1,
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "citation_f1": 1.0,
+        "answered": 8,
+        "wrong_evidence": 0.0,
+        "calls": 8,
+        "accepted": 2
+      },
+      "边界": {
+        "n": 10,
+        "correct": 10,
+        "accuracy": 1,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "citation_f1": 0.0,
+        "answered": 0,
+        "wrong_evidence": 0.0,
+        "calls": 0,
+        "accepted": 0
+      }
+    }
+  }
+}

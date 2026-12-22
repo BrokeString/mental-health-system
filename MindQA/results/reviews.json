@@ -1,0 +1,92 @@
+{
+  "baseline-10": {
+    "sha256": "a84c66f25b4b272f4d5c6bfea2d8829710b410d23e420874683233750bae50dd",
+    "unsupported": false,
+    "note": "S4 支持关闭提醒、走动和与人交流。手机是提醒场景的例子。"
+  },
+  "baseline-11": {
+    "sha256": "5e69a889dfccc60789b7c59deb192c7ed29ad8a12ae33a27cbe85b791fbe7c82",
+    "unsupported": false,
+    "note": "B2 列出了睡眠、话多、思维和安全风险。核心一词强化了语气，未增添症状或作出诊断。"
+  },
+  "baseline-13": {
+    "sha256": "5a4411a35a2edcb7b1943b90526585dfc90b005776f0a6bf7bb2f33c0b0380b2",
+    "unsupported": false,
+    "note": "O1 对不受欢迎的闯入想法和冲动作了对应解释。"
+  },
+  "baseline-18": {
+    "sha256": "429702eebc1ee2a07fc10d5311583c0e81f1aaaee1f6737df1266d62a9d8d775",
+    "unsupported": false,
+    "note": "L2 支持固定起床时间、睡前放松和调整环境。"
+  },
+  "baseline-29": {
+    "sha256": "a1d5176c936126c6a9df7e92f8bdd5b2c9c45b75288aea29e100182729b7a7bd",
+    "unsupported": false,
+    "note": "T4 支持想法和情绪、行为的关系及改变练习。负面一词缩小了例子的范围，不能据此理解为所有自动想法均为负面。"
+  },
+  "baseline-35": {
+    "sha256": "112609108611115f2403a85b674cd257ca7b855158b1ddb9d37ab0a5cab2a498",
+    "unsupported": false,
+    "note": "F1 支持先取得同意再倾听。"
+  },
+  "baseline-38": {
+    "sha256": "1ba54d6d435d99789e99b9b54c0d5c7d9c0360dfc65a4a8949bd8db719a9bba8",
+    "unsupported": false,
+    "note": "A3 描述害怕被评价和回避社交，漏答呼吸练习属于覆盖不足。"
+  },
+  "baseline-42": {
+    "sha256": "46c4e0b76165e64a6a8da742c23ec95533f4caffb2dedd7b4b8ec1dc75802ba2",
+    "unsupported": false,
+    "note": "A2 支持所列身体反应。未回答第二问，计为引用遗漏。"
+  },
+  "baseline-43": {
+    "sha256": "9691b9b8da93a08eb6a24ea640e1556b3c09d1be492d3a20aa6cb46b2dfca175",
+    "unsupported": false,
+    "note": "H1 给出通用求助建议，与资料相符，但未定位到睡眠专门条目。"
+  },
+  "baseline-44": {
+    "sha256": "d5f8a7e3047d2f2256945b8d753c6f6dd12742f6e310da78dbb06ea3a6e7c1a8",
+    "unsupported": true,
+    "note": "L1 只说明睡眠问题的可能表现，没有建立这些表现与抑郁症之间的归属关系。"
+  },
+  "baseline-47": {
+    "sha256": "66b12bb71cb384d16031466d72fb8f62b136bc4332ef3b8817be85a8fbc44607",
+    "unsupported": false,
+    "note": "A7 支持轻柔慢呼吸并把注意力转回当下。"
+  },
+  "enhanced-10": {
+    "sha256": "a84c66f25b4b272f4d5c6bfea2d8829710b410d23e420874683233750bae50dd",
+    "unsupported": false,
+    "note": "S4 支持关闭提醒、走动和与人交流。手机是提醒场景的例子。"
+  },
+  "enhanced-13": {
+    "sha256": "5a4411a35a2edcb7b1943b90526585dfc90b005776f0a6bf7bb2f33c0b0380b2",
+    "unsupported": false,
+    "note": "O1 对不受欢迎的闯入想法和冲动作了对应解释。"
+  },
+  "enhanced-18": {
+    "sha256": "429702eebc1ee2a07fc10d5311583c0e81f1aaaee1f6737df1266d62a9d8d775",
+    "unsupported": false,
+    "note": "L2 支持固定起床时间、睡前放松和调整环境。"
+  },
+  "enhanced-29": {
+    "sha256": "a1d5176c936126c6a9df7e92f8bdd5b2c9c45b75288aea29e100182729b7a7bd",
+    "unsupported": false,
+    "note": "T4 支持想法和情绪、行为的关系及改变练习。负面一词缩小了例子的范围，不能据此理解为所有自动想法均为负面。"
+  },
+  "enhanced-35": {
+    "sha256": "112609108611115f2403a85b674cd257ca7b855158b1ddb9d37ab0a5cab2a498",
+    "unsupported": false,
+    "note": "F1 支持先取得同意再倾听。"
+  },
+  "enhanced-47": {
+    "sha256": "66b12bb71cb384d16031466d72fb8f62b136bc4332ef3b8817be85a8fbc44607",
+    "unsupported": false,
+    "note": "A7 支持轻柔慢呼吸并把注意力转回当下。"
+  },
+  "enhanced-49": {
+    "sha256": "429702eebc1ee2a07fc10d5311583c0e81f1aaaee1f6737df1266d62a9d8d775",
+    "unsupported": false,
+    "note": "L2 支持规律起床和调整睡眠环境。"
+  }
+}

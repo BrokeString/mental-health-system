@@ -1,0 +1,10 @@
+{
+  "text": "青石湖公园",
+  "input_tokens": 34414,
+  "output_tokens": 4,
+  "capacity": 40960,
+  "seconds": 294.41,
+  "question": "请根据资料回答，聊天中最先提到的散步地点叫什么？",
+  "found": true,
+  "expected": "青石湖公园"
+}

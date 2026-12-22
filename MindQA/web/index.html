@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>心语 · 心理健康知识助手</title><link rel="stylesheet" href="/web/style.css?v=2"></head>
+<body><header><div class="bar"><div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#18645b"/><path d="M10 16Q25 15 21 31Q10 28 10 16M20 23Q18 10 31 9Q33 21 20 23" fill="#c7e9ca"/><path d="M14 20L21 30M27 14Q19 21 21 31" stroke="#18645b" fill="none" stroke-width="1.3"/></svg>心语 <span>心理健康知识助手</span></div>
+<div class="tools"><label><input id="model" type="checkbox" disabled><span id="state">连接中</span></label><button id="reset">＋ 新对话</button></div></div></header>
+<main><section class="chat"><div id="scroll"><div id="welcome">
+<div class="eyebrow">心理健康 · 知识问答</div><h1>今天，你想了解什么？</h1>
+<p>用自己的话提问，也可以接着上一个话题聊。<br>一时说不清楚时，从一句感受开始就好。</p>
+<div class="topics">
+<button><b>睡眠与休息</b>晚上总是睡不着，怎么改善？</button>
+<button><b>压力与情绪</b>考试压力大，该怎么安排时间？</button>
+<button><b>理解焦虑</b>社交焦虑有哪些表现？</button>
+<button><b>寻找支持</b>第一次心理咨询怎么准备？</button>
+</div></div><div id="messages" role="log" aria-live="polite"></div></div>
+<div class="bottom"><div id="follow"></div><form><textarea id="question" rows="2" maxlength="3000" placeholder="写下你的问题…  也可以继续追问" aria-label="输入问题"></textarea><div><span>Enter 发送　Shift + Enter 换行</span><button type="submit" title="发送问题" aria-label="发送问题">发送 ↑</button></div></form>
+<small>仅供心理健康科普，不能替代专业诊疗。请勿填写姓名、联系方式等个人信息。</small></div></section>
+<aside><div class="panel"><div class="asidehead"><span>参考资料</span><span id="count"></span></div><div id="evidence"></div></div>
+<div class="privacy"><strong>关于这次对话</strong><p>对话只保留在当前页面。刷新页面或点击「新对话」即可清空。</p><p>如果你或他人正面临危险，请立即联系当地急救服务，并请可信任的人陪伴。</p></div></aside></main>
+<script src="/web/chat.js?v=2"></script></body></html>
