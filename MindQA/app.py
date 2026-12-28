@@ -50,6 +50,8 @@ def ask(body: Ask):
     gen = result.pop("generation")
     if gen:
         result["tokens"] = gen["input_tokens"]
+        result["attempts"] = gen.get("attempts", 1)
+        result["accepted"] = gen["accepted"]
     return result
 
 

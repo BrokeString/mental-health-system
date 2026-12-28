@@ -47,6 +47,31 @@ def check_mode():
         return None
 
 
+def generate_checked(payload, review, *, timeout=25):
+    """One candidate and at most one correction. Never send rejected text back."""
+    feedback = ""
+    last = None
+    for attempt in (1, 2):
+        if not LOCK.acquire(timeout=timeout):
+            break
+        try:
+            res = requests.post(MODEL + "/generate", json={**payload, "feedback": feedback}, timeout=timeout)
+            res.raise_for_status()
+            candidate = res.json()
+            text = candidate["text"].strip()
+            if not isinstance(candidate.get("input_tokens"), int):
+                break
+        except (requests.RequestException, ValueError, KeyError, TypeError, AttributeError):
+            break
+        finally:
+            LOCK.release()
+        feedback = review(text)
+        last = {**candidate, "text": text, "attempts": attempt, "accepted": not feedback}
+        if not feedback:
+            break
+    return last
+
+
 def blocked(question):
     q = clean(question)
     if RISK.search(q) or re.search(r"胸痛|胸口剧痛|不能呼吸|呼吸困难|昏迷", q):
@@ -71,15 +96,28 @@ def accepted(text, evidence):
 
 def grounded(text, citations):
     """Reject new diagnostic labels, causal links and unsupported certainty."""
+    if not citations or len(citations) > 1 or "？" in text or "?" in text:
+        return False
+    opener = re.split(r"[。！？]", citations[0]["excerpt"], maxsplit=1)[0]
+    limits = re.findall(r"(?:至少|超过|不足|约|最多)?[一二两三四五六七八九十百半]+(?:到[一二两三四五六七八九十]+)?(?:分钟|小时|天|周|个月|年)", opener)
+    if any(limit not in text for limit in limits):
+        return False
     body = "".join(c["label"]+c["excerpt"] for c in citations)
     markers = re.findall(r"抑郁症|焦虑症|强迫症|双相障碍|躁狂|创伤后应激障碍|行为障碍|"
                          r"导致|造成|引发|引起|必定|肯定|绝对|根源|证明|治愈|通常采用|无法控制|"
-                         r"核心表现|需要服药|药物|严重影响|具有疗效|有效治疗|必须|[一二三四五六七八九十]+[天周月年]", text)
+                         r"核心表现|需要服药|药物|严重影响|具有疗效|有效治疗|必须|尽快|立即|立刻|[一二三四五六七八九十]+[天周月年]", text)
     if any(t not in body for t in markers):
         return False
-    # Avoid attaching two references to a sentence grounded in just one.
-    if len(citations)>1:
-        return False
+    # Only the opener is rewritten. If the candidate already paraphrases
+    # a later sentence, prefer the complete source over a duplicated answer.
+    summary = clean(text)
+    for sentence in re.split(r"[。！？]", citations[0]["excerpt"])[1:]:
+        tail = clean(sentence)
+        if len(tail) < 8:
+            continue
+        overlap = sum(tail[i:i+2] in summary for i in range(len(tail)-1))
+        if overlap / (len(tail)-1) >= 0.6:
+            return False
     return True
 
 
@@ -105,9 +143,14 @@ class Engine:
         sims = (self.matrix @ self.tf.transform([q]).T).toarray().ravel()
         if enhanced:
             hits = [(a,i) for a,i in self.alias if a in q]
+            competing = len({i for _, i in hits}) > 1
             for a,i in hits:
                 if not any(a != b and a in b for b,_ in hits):
                     sims[i] += 0.16 + min(0.20, len(a)*0.035)
+                    # Prefer an explicitly named topic over an overlapping
+                    # generic alias, e.g. 呼吸放松 vs 放松方法.
+                    if competing and a == self.docs[self.ids[i]]["title"]:
+                        sims[i] += 0.10
             # Disambiguate questions about an action, a symptom or care.
             group = self.ids[int(np.argmax(sims))][0]
             target = None
@@ -133,6 +176,13 @@ class Engine:
         if enhanced and history:
             for prior in reversed(history[-6:]):
                 past = prior["question"]
+                # A short button response ("想听建议") has no useful search
+                # terms of its own. Use the card that was actually shown.
+                tag = prior.get("state", "")
+                if tag.startswith("ref:") and tag[4:] in self.docs:
+                    previous = tag[4:]
+                    val = None  # direct follow-up, no similarity score
+                    break
                 if blocked(past):
                     break
                 if FOLLOW.search(clean(past)) and not any(a in clean(past) and self.ids[i][0]!="H" for a,i in self.alias):
@@ -160,9 +210,18 @@ class Engine:
                     else:
                         continue
                     score = val
-            if score>=cutoff:
+            if score is None:
+                picked[key] = None
+            elif score>=cutoff:
                 picked[key] = round(score,4)
         return picked
+
+    def citation(self, key):
+        doc = self.docs[key]
+        item = dict(id=key, label=doc["title"], excerpt=doc["body"], **self.sources[key[0]])
+        if key == "L2":
+            item["extra"]="https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/how-to-fall-asleep-faster-and-sleep-better/"
+        return item
 
     def answer(self, question, history=None, enhanced=True, llm=True, cutoff=None, guard=True):
         history = history or []
@@ -179,36 +238,38 @@ class Engine:
         ids = self.retrieve(question, history, enhanced, cutoff)
         if not ids:
             return result
-        citations = [dict(id=k, score=v, label=self.docs[k]["title"], excerpt=self.docs[k]["body"],
-                          **self.sources[k[0]]) for k,v in ids.items()]
-        for item in citations:
-            if item["id"]=="L2":
-                item["extra"]="https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/how-to-fall-asleep-faster-and-sleep-better/"
-        evidence = "\n".join(d["excerpt"] for d in citations)
-        paragraphs = [d["excerpt"]+f" [{i}]" for i,d in enumerate(citations,1)]
-        result.update(status="answer", mode="资料摘录", answer="\n\n".join(paragraphs), citations=citations)
-        if llm:
-            transcript = "\n".join("提问："+p["question"]+"\n回答："+p["answer"] for p in history)
-            try:
-                with LOCK:
-                    req = requests.post(MODEL+"/generate", json=dict(question=question,
-                        evidence=evidence, history=transcript[-150000:]), timeout=1200)
-                req.raise_for_status()
-                gen = req.json()
-                summary = gen["text"]
-                ok = accepted(summary,evidence) and (not (enhanced and guard) or grounded(summary,citations))
-                result["generation"] = {**gen, "accepted":ok}
-                if ok:
-                    result["mode"] = "Qwen3.5 · RAG"
-                    # Each citation opens the complete grounding passage.
-                    if len(citations)==1:
-                        rest = re.split(r"(?<=[。！？])",evidence)
-                        tail = "".join(s for s in rest[1:] if s and s not in summary)
-                        result["answer"] = summary + tail + " [1]"
-                    else:
-                        result["answer"] = summary + " " + "".join(f"[{i}]" for i in range(1,len(ids)+1)) + "\n\n" + result["answer"]
-                else:
-                    result["mode"]="Qwen3.5 · 采用原文"
-            except (requests.RequestException,ValueError,KeyError):
-                result["mode"]="资料摘录"
+        citations = [dict(self.citation(k), score=v) for k,v in ids.items()]
+        result.update(status="answer", mode="资料摘录", citations=citations,
+                      answer="\n\n".join(d["excerpt"]+f" [{i}]" for i,d in enumerate(citations,1)))
+        return self.compose(result, question, history, enhanced and guard) if llm else result
+
+    @staticmethod
+    def compose(result, question, history, guard=True):
+        citations = result["citations"]
+        # A single rewrite can wrongly assign one source's claims to another
+        # topic. Keep the individually attributed excerpts for compound queries.
+        if not citations or (guard and len(citations) > 1):
+            return result
+        transcript = "\n".join("提问："+p["question"]+"\n回答："+p["answer"] for p in history)
+        # Revise only the first cited paragraph, so compound answers keep
+        # each remaining source attached to its own original passage.
+        evidence = citations[0]["excerpt"]
+        def review(summary):
+            if not accepted(summary, evidence):
+                return "只使用资料中的用词，简短改写第一句。不要加诊断、承诺、数字或引用编号。"
+            if guard and not grounded(summary, citations):
+                return "用陈述句改写资料第一句，保留时间限定。不要复述后文，也不要添加因果关系或紧急程度。"
+            return ""
+
+        gen = generate_checked(dict(question=question, purpose="rag", evidence=evidence,
+                                    history=transcript[-150000:]), review, timeout=1200)
+        result["generation"] = gen
+        if gen and gen["accepted"]:
+            result["mode"] = "Qwen3.5 · RAG"
+            summary = gen["text"]
+            rest = re.split(r"(?<=[。！？])",evidence)
+            tail = "".join(s for s in rest[1:] if s and s not in summary)
+            result["answer"] = result["answer"].replace(evidence, summary + tail, 1)
+        elif gen:
+            result["mode"] = "Qwen3.5 · 采用原文"
         return result

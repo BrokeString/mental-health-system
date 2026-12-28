@@ -51,6 +51,37 @@ class Tests(unittest.TestCase):
             self.assertNotIn("服用药物",r["answer"])
             self.assertNotIn("generation",r)
 
+    def test_question_or_missing_time_limit_cannot_replace_evidence(self):
+        with patch("engine.requests.post") as post:
+            post.return_value.json.side_effect = [
+                {"text": "情绪低落跟抑郁发作是一回事吗？", "input_tokens": 80},
+                {"text": "抑郁发作时，情绪低落或兴趣减退往往几乎每天出现。", "input_tokens": 95},
+            ]
+            r = self.request("情绪低落跟抑郁是一回事吗？", model=True)
+            self.assertEqual(r["attempts"], 2)
+            self.assertFalse(r["accepted"])
+            self.assertIn("至少两周", r["answer"])
+
+    def test_compound_keeps_separate_source_texts(self):
+        with patch("engine.requests.post") as post:
+            r = self.request("什么叫强迫症？认知行为疗法的含义是什么？", model=True)
+            post.assert_not_called()
+            self.assertEqual([c["id"] for c in r["citations"]], ["O1", "T4"])
+            self.assertEqual(r["answer"], "\n\n".join(
+                f"{c['excerpt']} [{i}]" for i, c in enumerate(r["citations"], 1)))
+
+    def test_rewrite_must_not_repeat_tail_or_invent_urgency(self):
+        with patch("engine.requests.post") as post:
+            for q, summary in [
+                ("总是胡思乱想怎么办", "可以把担心的事写下来，再分清哪些现在能做点什么，哪些暂时不受自己控制。"),
+                ("失眠什么时候该就医", "如果睡眠问题持续或已经让你难以应付白天的生活，建议尽快找医生评估。"),
+            ]:
+                with self.subTest(q=q):
+                    post.return_value.json.return_value = {"text": summary, "input_tokens": 100}
+                    r = self.request(q, model=True)
+                    self.assertEqual(r["mode"], "Qwen3.5 · 采用原文")
+                    self.assertEqual(r["answer"], r["citations"][0]["excerpt"] + " [1]")
+
 
 if __name__=="__main__":
     unittest.main()

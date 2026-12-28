@@ -3,6 +3,8 @@ import re
 import requests
 from prepare import clean
 from language import OUT_OF_SCOPE
+from conversation import HELLO, Prompt, guide, sleep_prompt, social
+from listening import ACK, CHANGE as NEW, FEELING, QUIET, dialogue_candidate, listening_turn, previous_topic, short_answer
 
 NAUSEA = "你说的“恶心”，是胃里不舒服、有点想吐，还是对某个人或某件事感到反感？"
 BODY = "如果还能喝水，可以先小口喝点水，暂时避开浓烈的气味。恶心可能有多种原因，单凭这一点无法判断是不是和情绪有关。如果几天仍不见好，或者反复出现，建议就医。"
@@ -26,9 +28,8 @@ NAUSEA_OPTIONS = ["胃里不舒服，想吐", "心里反感", "两种都有", "�
 MOOD_OPTIONS = ["有点紧张", "情绪低落", "想先放松一下"]
 UNCLEAR = re.compile(r"^(我|我也)?(也|还|暂时)?(不知道|说不清楚?|不清楚|不确定|不知道怎么说|说不上来|分不清|都有可能|不太清楚|不太确定|不知道怎么形容|都不是)(啊|呀|呢|吧)?$")
 VAGUE = re.compile(r"^(我|我也|感觉|我感觉|我觉得|就是|最近|今天|我最近|我今天|现在|我现在|这几天)*(真的|有点|有的|有些|有一点|好|很|太|特别|挺|不太|非常|有点儿|总是|一直)*(难受|难过|不舒服|累|烦|心烦|疲惫|烦躁|心累|压抑|不开心|不高兴|不对劲|心里难受|心情不好|心情很差|情绪不好|心情差|郁闷|好崩溃|崩溃|想哭|心里堵得慌)(死了|了|啊|呀|呢|怎么办|怎么回事|得很|的)?$")
-STOP = re.compile(r"^(算了|先不聊了|不说了|不想说了?|不想聊了?|暂时不想说|我不想说|不用了|先这样|我先缓缓|先缓一缓|我想先静一静|谢谢.*)$")
+STOP = re.compile(r"^(算了|先不聊了|不说了|我?不想说了?|我?不想聊天?了?|暂时不想说|不用了|先这样|我先缓缓|先缓一缓|我想先静一静|再见|拜拜|晚安)$")
 NUMBER = r"(?:第?[1234一二三四](?:个|种|项)?|前者|后者|前面那个|后面那个|前一个|后一个|a|b)"
-NEW = re.compile(r"换个话题|换个问题|另外问|先不说这个|不聊这个|另一个问题")
 PHYSICAL = r"想吐|干呕|反胃|作呕|呕吐|吐了|胃(里|部)?(不舒服|难受|不适|翻腾)|肚子不舒服|身体上?的|生理上?的|吃完(饭|东西)|晕车|饭后|空腹"
 EMOTIONAL = r"反感|嫌恶|讨厌|厌恶|恶心人|心理上|心里的|情绪上|膈应|恶心[他她]|[他她这那].{0,6}(真|好|很|太|让人|觉得|挺)恶心|[这那]个人|[这那]件事|看见[他她]|想到[他她]|[他她]说的话|[他她]恶心|让(我|人)(觉得)?恶心|心里(很|觉得|有点)?恶心"
 ANXIETY = r"紧张|焦虑|压力大|考试前|上台前"
@@ -122,12 +123,34 @@ def weak_topic(q, url, lock):
 
 
 def chat(engine,question,history=None,llm=True):
+    result = route(engine, question, history, llm)
+    # Safety notices, sourced medical responses, explicit stops and topic
+    # confirmations keep their verified wording. Retrieval handles its own retry.
+    if (llm and result["status"] == "clarify" and not result["citations"]
+            and result.get("state") not in ("meaning", "unsure", "body", "both", "fluids", "care", "feeling", "boundary")
+            and not result.get("state", "").startswith("topic:")
+            and not re.search("你现在安全吗|安心待着的地方", result["answer"])):
+        return dialogue_candidate(question, history or [], result)
+    return result
+
+
+def route(engine,question,history,llm):
     from engine import blocked, MODEL, LOCK
     history=history or []
     q=clean(question)
     state=last_state(history)
+    # Older pages may have sent a short feeling through the generic mood menu.
+    # Recover just that turn if it interrupted an existing story.
+    if (state == "open" and len(history) >= 2 and previous_topic(history[-2].get("state", ""))
+            and FEELING.fullmatch(clean(history[-1]["question"]))):
+        state = history[-2]["state"]
+        history = [*history[:-1], dict(history[-1], state=state)]
     if state in ("meaning","unsure") and q in ("1","2","3","4","一","二","三","四","a","b"):
         q="第"+q+"个" if q not in ("a","b") else ("前者" if q=="a" else "后者")
+    if state in ("sleep:pattern", "sleep:onset"):
+        q = {"1":"前者", "一":"前者", "a":"前者", "2":"后者", "二":"后者", "b":"后者",
+             "3":"两种都有" if state == "sleep:pattern" else "想听改善睡眠的建议",
+             "4":"想听改善睡眠的建议"}.get(q, q)
     boundary=blocked(q)
     if boundary and boundary[0]=="crisis":
         return engine.answer(question,history,llm=False)
@@ -135,7 +158,11 @@ def chat(engine,question,history=None,llm=True):
         return engine.answer("服药过量",[],llm=False)
     if DANGER.search(q):
         return reply("这些情况可能需要紧急处理。请立即联系当地急救服务或去急诊，请身边的人陪同，不要自行开车。",status="urgent")
-    if (boundary and not (state.startswith("topic:") and q in ("是","嗯","对"))) or OUT_OF_SCOPE.search(q):
+    if re.search(r"正在打我|要打我|动手打|拿着?刀威胁|打起来了|正在打架|现在不安全", q):
+        return reply("你现在安全吗？如果有眼前的危险，尽量先到安全的地方，不要冒险去拉架。请联系当地紧急服务或能到场帮助你的人。", status="urgent")
+    short_reply = (state.startswith("topic:") and q in ("是","嗯","对")) or HELLO.fullmatch(q) or (
+        len(q) == 1 and short_answer(q, state))
+    if (boundary and not short_reply) or OUT_OF_SCOPE.search(q):
         return engine.answer(question,history,llm=False)
     if re.search("喝.{0,5}(就吐|都吐|也吐|吐出来)|喝不下水|无法喝水|水都留不住|没法喝水|尿量明显减少",q):
         return reply("喝不下水或一直吐可能导致脱水，请尽快联系当地医疗服务进行评估。如果出现呕血、突然剧烈腹痛或意识不清，请立即联系急救服务。[1]",
@@ -149,27 +176,63 @@ def chat(engine,question,history=None,llm=True):
         question=q
     if STOP.fullmatch(q):
         return reply("好，先在这里停一下。等你想说的时候，随时可以回来。",status="pause")
-    if re.fullmatch("你好啊?|嗨|在吗|哈喽|hello|hi",q):
-        return reply("你好，我在。想聊聊最近的感受，还是有个具体的问题想了解？","open",MOOD_OPTIONS)
+    if re.fullmatch(r"(?:好的?|嗯嗯?)?(?:谢谢|多谢|感谢)(?:你|心语)?[啦啊呀了]?", q):
+        return reply("不客气。还有想说的，随时可以接着聊。", status="pause")
+    greeting = social(q, state)
+    if greeting:
+        if previous_topic(state) and greeting.state == "listen":
+            if QUIET.search(q) and not state.endswith(":quiet"):
+                state += ":quiet"
+            return reply("嗯，我听着。你慢慢说。", state)
+        return reply(*greeting)
+
     def query(text):
+        if state in ("ref:L2", "sleep:alternatives") and q == clean(history[-1]["question"]):
+            return reply(*sleep_prompt("alternatives" if state == "ref:L2" else "duration"))
         # A later short question must inherit a confirmed topic, not the word “是的”.
         context=[dict(p) for p in history]
         for i,turn in enumerate(context):
-            if not i or clean(turn["question"]) not in ("是的","是","嗯","对","没错","对的","是啊","亲人去世了"):
+            if not i or not (ACK.fullmatch(clean(turn["question"])) or clean(turn["question"]) == "亲人去世了"):
                 continue
             pending=context[i-1].get("state","")
             if pending.startswith("topic:") and pending[6:] in TOPICS:
                 turn["question"]=TOPICS[pending[6:]][1]
-        return engine.answer(text,context,llm=llm)
+        if state.startswith("ref:") and state[4:] in engine.docs and q in ("再说一遍", "再看一遍", "重复一下"):
+            item = engine.citation(state[4:])
+            return dict(status="answer", answer=item["excerpt"] + " [1]", citations=[item],
+                        mode="资料摘录", generation=None, state=state)
+        # Choose between a clarification and the retrieved answer before
+        # spending the generation budget. Pass the original utterance to Qwen.
+        result = engine.answer(text, context, llm=False)
+        if len(result["citations"]) != 1:
+            return engine.compose(result, question, history) if llm else result
+        key = result["citations"][0]["id"]
+        tag = "ref:" + key
+        if state == "sleep:alternatives" and key == "L2":
+            return reply(*sleep_prompt("duration"))
+        if state == tag and not re.search("再说一遍|再看一遍|重复一下", q):
+            if key == "L2":
+                return reply(*sleep_prompt("alternatives"))
+            if key not in ("L5", "S5", "H1") and (
+                    history[-1]["answer"] == result["answer"] or clean(history[-1]["question"]) == q):
+                label = result["citations"][0]["label"]
+                return reply(f"刚才那条「{label}」可能没说到你想问的地方。哪一点你想聊得更具体？",
+                             "open", ("我想聊聊", "想先放松一下", "换个话题"))
+        result["state"] = tag
+        return engine.compose(result, question, history) if llm else result
+
     if q in ("想先放松一下","先放松一下","我想放松一下","放松一下"):
         return query("紧张时怎样做呼吸练习？")
     if state.startswith("topic:") and state[6:] in TOPICS:
         topic=state[6:]
-        if q in ("是的","是","嗯","对","没错","对的","是啊","亲人去世了"):
+        if ACK.fullmatch(q) or q == "亲人去世了":
             return query(TOPICS[topic][1])
         if q in ("不是这个意思","不是","暂时分开","不对"):
             return reply("谢谢你告诉我。你可以用自己的话说说发生了什么，或者告诉我你最需要哪方面的帮助。","open")
     if state and UNCLEAR.fullmatch(q):
+        if previous_topic(state) or state == "listen":
+            return reply("说不清也没关系。刚才那个问题可以先放一放，我在听。" if "？" in history[-1]["answer"]
+                         else "没关系，暂时不用把它想明白。", state)
         if state=="meaning":
             return reply("不用急着分清。先回想一下，刚才是胃里有翻腾、想吐的感觉，还是遇到了什么让你不舒服的事？也可以只说当时在做什么。","unsure",["有点想吐","遇到一件事","我想先静一静"])
         return reply("没关系，不必现在就把原因说清楚。可以先说说今天发生的一件小事，也可以先停一会儿。","open",["想先放松一下","我先缓缓"])
@@ -181,7 +244,7 @@ def chat(engine,question,history=None,llm=True):
         if re.fullmatch(r"(后者|后一个|后面那个|第?[二2](个|种|项)?|心理|情绪|遇到一件事)(吧|啊)?",q):
             return feeling_support(q)
         if re.fullmatch(r"第?[四4](个|种|项)?",q):
-            return chat(engine,"说不清",history,llm)
+            return route(engine,"说不清",history,llm)
         if re.fullmatch(r"(第?[三3](个|种|项)?|两(者|种|个)?都(有|是|有点)|都(有|是|有点)|都有一点)(吧|啊)?",q):
             return physical(q,both=True)
     if state in ("body","both","fluids","care"):
@@ -209,12 +272,16 @@ def chat(engine,question,history=None,llm=True):
         return reply(NAUSEA,"meaning",NAUSEA_OPTIONS)
     if state in ("feeling","boundary") and re.search(r"怎么说|怎么拒绝|怎么办|该怎么做|^他|^她|^对方|说的话|行为|那句话|界限|开玩笑|说我|嘲笑|骂我|同事|室友|同学",q) and not re.search("失眠|睡不着|呼吸练习|抑郁症|焦虑症|心理咨询|考试压力",q):
         return feeling_support(q)
+    story = listening_turn(q, state, history)
+    if story:
+        return story
+    step = guide(q, state)
+    if isinstance(step, Prompt):
+        return reply(*step)
+    if step:
+        return query(step)
     if VAGUE.fullmatch(q) or q in ("我心里很难受","我今天心里好难受","心里好难受","我心里不舒服"):
         return reply("听起来你现在不太好受。你更想说说发生了什么，还是先找个让自己舒服一点的办法？","open",["想说说发生的事","想先放松一下","说不清"])
-    if q=="想说说发生的事":
-        return reply("我在听。你可以从最让你在意的那一刻开始，发生了什么？","listen")
-    if state in ("open","listen") and q in MOOD_OPTIONS:
-        return query({"有点紧张":"紧张时怎样做呼吸练习？","情绪低落":"情绪低落怎么办？"}[q])
     result=query(question)
     if result["status"]!="unknown":
         return result
@@ -225,5 +292,5 @@ def chat(engine,question,history=None,llm=True):
     if state in ("open","listen","feeling","boundary","meaning","unsure") or re.search("我(心|感觉|觉得|这几天|最近)|好难|难熬|烦心|心里|心情|不舒服|不开心|不知所措|好难过|难受|好累|好烦|好痛苦|糟糕|好想哭|情绪|紧绷",q):
         return reply("我还不确定自己理解得对不对。你现在最想聊的是哪种感受？可以选一个接近的，也可以用自己的话说。","open",MOOD_OPTIONS)
     result["mode"]=""
-    result["answer"]="这部分我暂时没有可靠资料。你可以告诉我这件事给你带来了什么困扰，或者换个心理健康问题。"
+    result["answer"]="我目前的资料不足以回答这个问题。你可以告诉我这件事给你带来了什么困扰，或者换个心理健康问题。"
     return result
