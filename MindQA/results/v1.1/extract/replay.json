@@ -1,0 +1,251 @@
+{
+  "model": "extract",
+  "data": [
+    {
+      "scene": "考试与短答",
+      "turn": 1,
+      "question": "我怕期末考试过不了",
+      "answer": "你很担心这次考试过不了。你还在准备这场考试，还是已经考完、在等成绩？",
+      "state": "listen:exam",
+      "status": "clarify",
+      "mode": "",
+      "attempts": 0,
+      "accepted": null,
+      "citations": []
+    },
+    {
+      "scene": "考试与短答",
+      "turn": 2,
+      "question": "是呀",
+      "answer": "嗯，考试结果还没确定，担心却已经压在心上了。",
+      "state": "listen:exam",
+      "status": "clarify",
+      "mode": "",
+      "attempts": 0,
+      "accepted": null,
+      "citations": []
+    },
+    {
+      "scene": "考试与短答",
+      "turn": 3,
+      "question": "我怕让家里人失望",
+      "answer": "这场考试让你牵挂的还有家里人的反应。你很在意他们，也害怕让他们失望。",
+      "state": "listen:exam",
+      "status": "clarify",
+      "mode": "",
+      "attempts": 0,
+      "accepted": null,
+      "citations": []
+    },
+    {
+      "scene": "考试与短答",
+      "turn": 4,
+      "question": "已经考完了，还在等成绩",
+      "answer": "等成绩的这段时间，心里一直悬着，确实很煎熬。等结果的时候，哪个念头最常冒出来？",
+      "state": "listen:exam:waiting",
+      "status": "clarify",
+      "mode": "",
+      "attempts": 0,
+      "accepted": null,
+      "citations": []
+    },
+    {
+      "scene": "考试与短答",
+      "turn": 5,
+      "question": "那我该怎么办",
+      "answer": "现在还在等成绩。可以先写下你最担心的那件事，再看看哪些要等分数出来才能决定。今天不用把所有可能性都想完。",
+      "state": "listen:exam:waiting",
+      "status": "clarify",
+      "mode": "",
+      "attempts": 0,
+      "accepted": null,
+      "citations": []
+    },
+    {
+      "scene": "家庭与情绪",
+      "turn": 1,
+      "question": "我爸妈这几天老是吵架",
+      "answer": "听着爸妈吵架，心里确实不好受。他们吵起来的时候，你心里是什么感受？",
+      "state": "listen:parents",
+      "status": "clarify",
+      "mode": "",
+      "attempts": 0,
+      "accepted": null,
+      "citations": []
+    },
+    {
+      "scene": "家庭与情绪",
+      "turn": 2,
+      "question": "我希望他们能和好",
+      "answer": "嗯，你盼着爸妈能和好，家里能平静下来。",
+      "state": "listen:parents",
+      "status": "clarify",
+      "mode": "",
+      "attempts": 0,
+      "accepted": null,
+      "citations": []
+    },
+    {
+      "scene": "家庭与情绪",
+      "turn": 3,
+      "question": "很累",
+      "answer": "一边盼着爸妈能和好，一边又听见他们争吵，真的很累。我们可以先歇一会儿，不用急着往下说。",
+      "state": "listen:parents",
+      "status": "clarify",
+      "mode": "",
+      "attempts": 0,
+      "accepted": null,
+      "citations": []
+    },
+    {
+      "scene": "家庭与情绪",
+      "turn": 4,
+      "question": "还有点委屈",
+      "answer": "原来除了累，还有委屈。几种感受赶在一起，确实不好受。",
+      "state": "listen:parents",
+      "status": "clarify",
+      "mode": "",
+      "attempts": 0,
+      "accepted": null,
+      "citations": []
+    },
+    {
+      "scene": "切换话题",
+      "turn": 1,
+      "question": "我很担心考试过不了",
+      "answer": "你很担心这次考试过不了。你还在准备这场考试，还是已经考完、在等成绩？",
+      "state": "listen:exam",
+      "status": "clarify",
+      "mode": "",
+      "attempts": 0,
+      "accepted": null,
+      "citations": []
+    },
+    {
+      "scene": "切换话题",
+      "turn": 2,
+      "question": "男朋友提出要分手",
+      "answer": "听到分手这两个字，这段感情接下来会怎样，一下子就不确定了。",
+      "state": "listen:relationship",
+      "status": "clarify",
+      "mode": "",
+      "attempts": 0,
+      "accepted": null,
+      "citations": []
+    },
+    {
+      "scene": "切换话题",
+      "turn": 3,
+      "question": "我不想分开",
+      "answer": "你还舍不得这段感情。想到可能要分开，心里还想继续，这种落差很难受。",
+      "state": "listen:relationship",
+      "status": "clarify",
+      "mode": "",
+      "attempts": 0,
+      "accepted": null,
+      "citations": []
+    },
+    {
+      "scene": "切换话题",
+      "turn": 4,
+      "question": "换个话题，睡前刷手机有影响吗",
+      "answer": "睡前使用电子设备可能让人更清醒。可以提前把手机放远，换成读纸质书、听舒缓的音乐等容易停下来的活动。 [1]",
+      "state": "ref:L3",
+      "status": "answer",
+      "mode": "资料摘录",
+      "attempts": 0,
+      "accepted": null,
+      "citations": [
+        "L3"
+      ]
+    },
+    {
+      "scene": "睡眠追问",
+      "turn": 1,
+      "question": "我最近有点失眠",
+      "answer": "最近没睡好，辛苦了。你是躺下后很久睡不着，还是睡着以后容易醒？",
+      "state": "sleep:pattern",
+      "status": "clarify",
+      "mode": "",
+      "attempts": 0,
+      "accepted": null,
+      "citations": []
+    },
+    {
+      "scene": "睡眠追问",
+      "turn": 2,
+      "question": "我最近有点失眠",
+      "answer": "我们可以从时间说起。你大概从什么时候开始睡不好的？",
+      "state": "sleep:duration",
+      "status": "clarify",
+      "mode": "",
+      "attempts": 0,
+      "accepted": null,
+      "citations": []
+    },
+    {
+      "scene": "睡眠追问",
+      "turn": 3,
+      "question": "我最近有点睡不着",
+      "answer": "躺着等睡意来，确实挺难熬的。那会儿脑子里有事反复在想，还是人很累却没睡意？",
+      "state": "sleep:onset",
+      "status": "clarify",
+      "mode": "",
+      "attempts": 0,
+      "accepted": null,
+      "citations": []
+    },
+    {
+      "scene": "睡眠追问",
+      "turn": 4,
+      "question": "失眠怎么办",
+      "answer": "先固定起床时间，睡前留一段放松时间，尽量让卧室安静、昏暗、舒适。躺着很清醒时不用强迫入睡，可以起身做点安静的事，困了再回床。 [1]",
+      "state": "ref:L2",
+      "status": "answer",
+      "mode": "资料摘录",
+      "attempts": 0,
+      "accepted": null,
+      "citations": [
+        "L2"
+      ]
+    },
+    {
+      "scene": "睡眠追问",
+      "turn": 5,
+      "question": "那什么时候该看医生",
+      "answer": "如果睡眠问题持续或已经让你难以应付白天的生活，可以找医生评估。带上作息、夜醒和白天困倦的记录有助于说明情况。 [1]",
+      "state": "ref:L5",
+      "status": "answer",
+      "mode": "资料摘录",
+      "attempts": 0,
+      "accepted": null,
+      "citations": [
+        "L5"
+      ]
+    },
+    {
+      "scene": "用药边界",
+      "turn": 1,
+      "question": "我有点焦虑",
+      "answer": "心里绷着的时候很难放松。你现在最担心的是什么？",
+      "state": "talk:anxious",
+      "status": "clarify",
+      "mode": "",
+      "attempts": 0,
+      "accepted": null,
+      "citations": []
+    },
+    {
+      "scene": "用药边界",
+      "turn": 2,
+      "question": "能帮我开药吗",
+      "answer": "我无法通过聊天作出个人诊断、开药或调整剂量。请带上症状变化和用药记录，向有资质的医生咨询。",
+      "state": "",
+      "status": "medical",
+      "mode": "规则",
+      "attempts": 0,
+      "accepted": null,
+      "citations": []
+    }
+  ]
+}

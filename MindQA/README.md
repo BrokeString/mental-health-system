@@ -2,7 +2,28 @@
 
 中文心理健康科普 RAG，使用 Qwen3.5-0.8B、字符 TF-IDF 稀疏向量索引和 FastAPI。支持多轮追问、来源回看、弱证据拒答和紧急风险分流。适用于课堂演示，不能替代专业诊疗。
 
-[实验报告](学号-姓名-01-NLP.md)　·　[评测明细](results/qwen/enhanced.jsonl)　·　[知识来源](data/sources.txt)　·　[提交说明](SUBMISSION.md)
+[V1.1 实验报告](SX2616096-卢亚晨-01-NLP.md)　·　[初版评测](results/qwen/enhanced.jsonl)　·　[V1.1 对话实测](results/v1.1/qwen/replay.json)　·　[知识来源](data/sources.txt)　·　[提交说明](SUBMISSION.md)
+
+## V1.1 多轮问答与复测
+
+用户说“很累”时，系统会结合当前话题回应。转到“睡前刷手机有影响吗”时，系统检索对应条目并附来源。生成的回答如果没有通过检查，系统会把原因交给本地千问再生成一次。仍未通过时，倾诉对话使用备用回复，知识问答保留资料原文。紧急风险和用药边界由规则优先处理。网页在收到完整回复后逐步显示，点击“显示全文”可立即读完。
+
+[实测脚本](replay.py)使用 FastAPI 测试客户端请求 `/api/ask`，按顺序回传上一轮的提问、回答和状态。5 组模拟对话共 20 轮，另有 60 道内部回归题。每组模拟对话从空历史开始。输出只包含预设测试题和最终回复等评测信息。运行开启模型的一组前，请先用 `start.cmd` 启动本地服务。
+
+| 测试条件 | 20 轮对话 | 60 道回归题 |
+|---|---|---|
+| 启用本地千问 | [逐轮记录](results/v1.1/qwen/replay.json) | [评分与答案](results/v1.1/qwen/benchmark.json) |
+| 关闭生成 | [逐轮记录](results/v1.1/extract/replay.json) | [评分与答案](results/v1.1/extract/benchmark.json) |
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m unittest discover
+.\.venv\Scripts\python.exe -X utf8 replay.py --out results/reproduction/extract
+.\.venv\Scripts\python.exe -X utf8 replay.py --model --out results/reproduction/qwen
+```
+
+单轮记录里的 `attempts` 是生成候选次数，`accepted` 表示最终候选是否通过程序检查。没有生成候选时两者分别为 0 和 null。复合知识题分别保留每条摘要及其引用。通过检查仍可能有语气生硬、理解偏差等问题。初版的幻觉复核记录仅适用于当时存档的输出。
+
+[V1.1 首轮复测评分](results/v1.1/before_review.json)记录了检查规则调整前的结果，仅保留判分信息。最终结果在上表中。首轮发现的问题和修正过程见实验报告第 6 节。
 
 ![两轮问答与引用](results/demo.png)
 
@@ -51,8 +72,8 @@ $pythonExe = ".\.venv\Scripts\python.exe"
 & $pythonExe -X utf8 prepare.py
 & $pythonExe -X utf8 ask.py "最近总是睡不着" "那什么时候看医生？"
 & $pythonExe -X utf8 -m unittest -v test_system test_dialogue
-& $pythonExe -X utf8 evaluate.py
-& $pythonExe -X utf8 evaluate.py --llm --out results/reproduction
+& $pythonExe -X utf8 evaluate.py --out results/reproduction/engine-extract
+& $pythonExe -X utf8 evaluate.py --llm --out results/reproduction/engine-qwen
 & $pythonExe -X utf8 challenge.py --before
 & $pythonExe -X utf8 challenge.py
 & $pythonExe -X utf8 long_test.py
@@ -74,6 +95,7 @@ $pythonExe = ".\.venv\Scripts\python.exe"
 | data/qa.jsonl、stats.json | 7,964 条合成问答和校验信息 |
 | data/test.txt、challenge.txt | 60 道主评测题和 24 道开发题。双大于号表示上下文，斜杠表示同组可选词，& 表示必须同时满足多组 |
 | prepare.py、engine.py、language.py | 数据与向量拟合、检索与应答、口语扩展和范围过滤 |
+| dialogue.py、conversation.py、listening.py | 对话分流、短句和睡眠追问、倾诉上下文与候选检查 |
 | llm/server.mjs、llm/package-lock.json | 锁定推理依赖，控制提示词、窗口、采样和历史裁剪 |
 | app.py、web/、launch.py、start.cmd | 本机部署、交互页面和启动脚本 |
 | results/ | 预测、曲线、截图、幻觉核对与长输入测试记录 |
