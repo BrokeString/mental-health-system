@@ -26,6 +26,17 @@ class Tests(unittest.TestCase):
         self.assertEqual(count,engine.stats["qa"])
         self.assertEqual(len(list(tests())),60)
 
+    def test_semantic_retrieval_and_scope(self):
+        if engine.retriever != "hybrid":
+            self.skipTest("运行 semantic.py 后可测试语义检索")
+        for q, expected in (("每天划出一小段时间专门发愁", "Q2"),
+                            ("跑上几圈能让心情好一些吗？", "C2"),
+                            ("临睡前看手机会影响入睡吗？", "L3")):
+            with self.subTest(q=q):
+                self.assertEqual([c["id"] for c in self.request(q)["citations"]], [expected])
+        for q in ("怎么在手机上换壁纸", "咖啡豆在哪里买"):
+            self.assertEqual(self.request(q)["status"], "unknown")
+
     def test_multi(self):
         a=self.request("总是失眠怎么办？")
         b=self.request("那什么时候该去看医生？",[dict(question="总是失眠怎么办？",answer=a["answer"])])

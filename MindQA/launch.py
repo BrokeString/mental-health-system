@@ -42,6 +42,10 @@ def setup(model=True):
             cmd += ["--no-index","--find-links",str(RUN/"wheels")]
         subprocess.run(cmd,check=True)
         marker.write_text(spec,encoding="utf8")
+    try:
+        subprocess.run([str(PY), "-X", "utf8", "semantic.py"], check=True)
+    except subprocess.CalledProcessError:
+        print("语义索引准备失败，使用字符检索。", flush=True)
     if not model:
         return
     if not shutil.which("node"):

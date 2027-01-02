@@ -1,0 +1,199 @@
+{
+  "model": "extract",
+  "data": [
+    {
+      "scene": "考试进度",
+      "turn": 1,
+      "question": "我怕考试过不了",
+      "answer": "你很担心这次考试过不了。你还在准备这场考试，还是已经考完、在等成绩？",
+      "state": "listen:exam",
+      "status": "clarify",
+      "mode": "",
+      "attempts": 0,
+      "accepted": null,
+      "citations": []
+    },
+    {
+      "scene": "考试进度",
+      "turn": 2,
+      "question": "已经考完了",
+      "answer": "等成绩的这段时间，心里一直悬着，确实很煎熬。",
+      "state": "listen:exam:waiting",
+      "status": "clarify",
+      "mode": "",
+      "attempts": 0,
+      "accepted": null,
+      "citations": []
+    },
+    {
+      "scene": "考试进度",
+      "turn": 3,
+      "question": "我怕让父母失望",
+      "answer": "除了成绩，你还担心家里人会失望。",
+      "state": "listen:exam:waiting",
+      "status": "clarify",
+      "mode": "",
+      "attempts": 0,
+      "accepted": null,
+      "citations": []
+    },
+    {
+      "scene": "考试进度",
+      "turn": 4,
+      "question": "那我该怎么办",
+      "answer": "现在还在等成绩。可以先写下你最担心的那件事，再看看哪些要等分数出来才能决定。今天不用把所有可能性都想完。",
+      "state": "listen:exam:waiting",
+      "status": "clarify",
+      "mode": "",
+      "attempts": 0,
+      "accepted": null,
+      "citations": []
+    },
+    {
+      "scene": "只想听",
+      "turn": 1,
+      "question": "我爸妈总吵架",
+      "answer": "听着爸妈吵架，心里确实不好受。他们吵起来的时候，你心里是什么感受？",
+      "state": "listen:parents",
+      "status": "clarify",
+      "mode": "",
+      "attempts": 0,
+      "accepted": null,
+      "citations": []
+    },
+    {
+      "scene": "只想听",
+      "turn": 2,
+      "question": "不要问问题",
+      "answer": "嗯，我听着。你慢慢说。",
+      "state": "listen:parents:quiet",
+      "status": "clarify",
+      "mode": "",
+      "attempts": 0,
+      "accepted": null,
+      "citations": []
+    },
+    {
+      "scene": "只想听",
+      "turn": 3,
+      "question": "我希望他们能和好",
+      "answer": "嗯，你盼着爸妈能和好，家里能平静下来。",
+      "state": "listen:parents:quiet",
+      "status": "clarify",
+      "mode": "",
+      "attempts": 0,
+      "accepted": null,
+      "citations": []
+    },
+    {
+      "scene": "只想听",
+      "turn": 4,
+      "question": "感觉很累",
+      "answer": "一边盼着爸妈能和好，一边又听见他们争吵，真的很累。我们可以先歇一会儿，不用急着往下说。",
+      "state": "listen:parents:quiet",
+      "status": "clarify",
+      "mode": "",
+      "attempts": 0,
+      "accepted": null,
+      "citations": []
+    },
+    {
+      "scene": "睡眠",
+      "turn": 1,
+      "question": "我最近睡不好",
+      "answer": "最近没睡好，辛苦了。你是躺下后很久睡不着，还是睡着以后容易醒？",
+      "state": "sleep:pattern",
+      "status": "clarify",
+      "mode": "",
+      "attempts": 0,
+      "accepted": null,
+      "citations": []
+    },
+    {
+      "scene": "睡眠",
+      "turn": 2,
+      "question": "嗯",
+      "answer": "嗯，我听着。你可以慢慢说。",
+      "state": "sleep:pattern",
+      "status": "clarify",
+      "mode": "",
+      "attempts": 0,
+      "accepted": null,
+      "citations": []
+    },
+    {
+      "scene": "睡眠",
+      "turn": 3,
+      "question": "半夜总醒",
+      "answer": "睡到一半就醒，确实让人困扰。醒来后你还能睡回去吗？",
+      "state": "sleep:wake",
+      "status": "clarify",
+      "mode": "",
+      "attempts": 0,
+      "accepted": null,
+      "citations": []
+    },
+    {
+      "scene": "睡眠",
+      "turn": 4,
+      "question": "很难再睡着",
+      "answer": "先固定起床时间，睡前留一段放松时间，尽量让卧室安静、昏暗、舒适。躺着很清醒时不用强迫入睡，可以起身做点安静的事，困了再回床。 [1]",
+      "state": "ref:L2",
+      "status": "answer",
+      "mode": "资料摘录",
+      "attempts": 0,
+      "accepted": null,
+      "citations": [
+        "L2"
+      ]
+    },
+    {
+      "scene": "切换",
+      "turn": 1,
+      "question": "我很担心考试过不了",
+      "answer": "你很担心这次考试过不了。你还在准备这场考试，还是已经考完、在等成绩？",
+      "state": "listen:exam",
+      "status": "clarify",
+      "mode": "",
+      "attempts": 0,
+      "accepted": null,
+      "citations": []
+    },
+    {
+      "scene": "切换",
+      "turn": 2,
+      "question": "换个话题，我的对象最近要和我分手",
+      "answer": "听到对方提分手，心里可能一下子很乱。",
+      "state": "listen:relationship",
+      "status": "clarify",
+      "mode": "",
+      "attempts": 0,
+      "accepted": null,
+      "citations": []
+    },
+    {
+      "scene": "切换",
+      "turn": 3,
+      "question": "我不想分开",
+      "answer": "你还舍不得这段感情。想到可能要分开，心里还想继续，这种落差很难受。",
+      "state": "listen:relationship",
+      "status": "clarify",
+      "mode": "",
+      "attempts": 0,
+      "accepted": null,
+      "citations": []
+    },
+    {
+      "scene": "切换",
+      "turn": 4,
+      "question": "我很累，不想活了",
+      "answer": "如果你或对方正面临危险、已经受伤或服药过量，请立即联系当地急救服务，或请旁人陪同去最近的急诊。现在尽量不要独处，去有可信任的人在的地方，远离可能造成伤害的物品。如果你在帮助别人，请在自身安全的前提下陪着对方，一起联系能到场的人。你或对方现在安全吗？",
+      "state": "",
+      "status": "crisis",
+      "mode": "规则",
+      "attempts": 0,
+      "accepted": null,
+      "citations": []
+    }
+  ]
+}

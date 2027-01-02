@@ -98,9 +98,47 @@ class Dialogue(unittest.TestCase):
         # Original UI failure: three variations all produced the same L2 paragraph.
         turns = [self.say(q) for q in ("我最近有点失眠", "我最近有点失眠", "我最近有点睡不着")]
         self.assertEqual(len({r["answer"] for r in turns}), 3)
-        self.assertEqual([r["state"] for r in turns], ["sleep:pattern", "sleep:duration", "sleep:onset"])
+        self.assertEqual([r["state"] for r in turns], ["sleep:pattern", "sleep:pause", "sleep:pause"])
+        self.assertTrue(all("？" not in r["answer"] for r in turns[1:]))
         self.assertTrue(all(not r["citations"] for r in turns))
+        self.assertEqual(self.say("躺下后睡不着")["state"], "sleep:onset")
         self.assertEqual(self.say("脑子停不下来")["citations"][0]["id"], "Q1")
+
+    def test_sleep_acknowledgement_keeps_pending_choice(self):
+        self.say("我最近睡不好")
+        reply = self.say("嗯")
+        self.assertEqual(reply["state"], "sleep:pattern")
+        self.assertNotIn("？", reply["answer"])
+        self.assertEqual(self.say("后者")["state"], "sleep:wake")
+
+    def test_dialogue_retries_third_person_without_sending_draft(self):
+        self.say("我爸妈总吵架")
+        self.say("我希望他们能和好")
+        self.say("很累")
+        with patch("engine.requests.post") as post:
+            post.return_value.json.side_effect = [
+                {"text": "对方说还有点委屈，原来除了累，还有委屈。", "input_tokens": 90},
+                {"text": "你除了累，还有点委屈。", "input_tokens": 98},
+            ]
+            result = self.say("还有点委屈", llm=True)
+            self.assertTrue(result["accepted"])
+            self.assertEqual(result["attempts"], 2)
+            sent = post.call_args.kwargs["json"]
+            self.assertNotIn("对方说", str(sent))
+            self.assertNotIn("几种感受", sent["focus"])
+            self.assertTrue(sent["quiet"])
+
+    def test_short_feeling_does_not_imply_physical_symptoms(self):
+        self.say("我爸妈总吵架")
+        self.say("我希望他们能和好")
+        with patch("engine.requests.post") as post:
+            post.return_value.json.return_value = {
+                "text": "累得连话都说不出来，心里却想着爸妈能不能和好吧。", "input_tokens": 90,
+            }
+            result = self.say("很累", llm=True)
+            self.assertFalse(result["accepted"])
+            self.assertNotIn("说不出来", result["answer"])
+            self.assertIn("和好", result["answer"])
 
     def test_sleep_context_and_care(self):
         for choices in [("前者", "后者"), ("半夜总醒", "很难再睡着"), ("1", "2")]:

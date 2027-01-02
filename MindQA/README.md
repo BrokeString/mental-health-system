@@ -1,8 +1,22 @@
 # 心语 · 基于大模型的心理健康知识咨询助手
 
-中文心理健康科普 RAG，使用 Qwen3.5-0.8B、字符 TF-IDF 稀疏向量索引和 FastAPI。支持多轮追问、来源回看、弱证据拒答和紧急风险分流。适用于课堂演示，不能替代专业诊疗。
+中文心理健康科普 RAG，使用 Qwen3.5-0.8B、字符 TF-IDF 与 BGE 中文语义向量混合检索和 FastAPI。支持多轮追问、来源回看、弱证据拒答和紧急风险分流。适用于课堂演示，不能替代专业诊疗。
 
-[V1.1 实验报告](SX2616096-卢亚晨-01-NLP.md)　·　[初版评测](results/qwen/enhanced.jsonl)　·　[V1.1 对话实测](results/v1.1/qwen/replay.json)　·　[知识来源](data/sources.txt)　·　[提交说明](SUBMISSION.md)
+[V1.2 实验报告](SX2616096-卢亚晨-01-NLP.md)　·　[检索对照](results/v1.2/retrieval/)　·　[对话对照](results/v1.2/comparison.md)　·　[知识来源](data/sources.txt)　·　[提交说明](SUBMISSION.md)
+
+## V1.2 混合检索
+
+试问“能不能每天划出一小段时间专门发愁？”，可以找到 Q2“担忧时间”。输入“手机如何设置来电铃声”可检查是否误引睡眠资料。
+
+首次启动会从 ModelScope 下载 [Xenova/bge-small-zh-v1.5](https://modelscope.cn/models/Xenova/bge-small-zh-v1.5) 的量化 ONNX 模型与分词器，合计约 24.5 MB。文件保存在 `runtime/`，校验通过后在 `cache/` 建立索引。下载失败时可用字符检索，重新运行下方第一条命令可补装。访问 `/api/health` 查看 `retriever`，`hybrid` 表示混合检索，`lexical` 表示字符检索。
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 semantic.py
+.\.venv\Scripts\python.exe -X utf8 compare_retrieval.py
+.\.venv\Scripts\python.exe -X utf8 -m unittest discover
+```
+
+第二条命令在关闭生成的条件下对比三种检索方法，结果写入 `results/v1.2/retrieval/`。文件名中的 main、challenge、paraphrases、holdout 分别对应原有 60 题、24 道开发题、36 道新题和另加的 20 题。后两组均参与过调整。V1.2 的下一轮计划是 V1.3 模型对比，V1.4 完善演示和结课报告。
 
 ## V1.1 多轮问答与复测
 
@@ -23,7 +37,7 @@
 
 单轮记录里的 `attempts` 是生成候选次数，`accepted` 表示最终候选是否通过程序检查。没有生成候选时两者分别为 0 和 null。复合知识题分别保留每条摘要及其引用。通过检查仍可能有语气生硬、理解偏差等问题。初版的幻觉复核记录仅适用于当时存档的输出。
 
-[V1.1 首轮复测评分](results/v1.1/before_review.json)记录了检查规则调整前的结果，仅保留判分信息。最终结果在上表中。首轮发现的问题和修正过程见实验报告第 6 节。
+[V1.1 首轮复测评分](results/v1.1/before_review.json)记录了检查规则调整前的结果，仅保留判分信息。最终结果在上表中。首轮发现的问题和修正过程见实验报告第 4.5 节。
 
 ![两轮问答与引用](results/demo.png)
 

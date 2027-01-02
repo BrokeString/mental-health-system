@@ -30,6 +30,7 @@ UNKNOWN = "现有资料不足以可靠回答这个问题。可以补充你想了
 SPLIT = re.compile(r"[？?。；;\n]+|(?:另外|还有|以及|同时想问|我也想了解|再请教一下)[，,]?")
 FOLLOW = re.compile(r"^(那|这|它|还|要是|如果|有什|怎么|如何|多久|什么时|能否|可以|该|需要|具体|会不会|有什么|严重|为什么|表现|怎么办|呢)")
 SEEK = re.compile("求助|医院|医生|就医|专业帮助|看病|找人帮|找专业")
+SLEEP_CONTEXT = re.compile("睡|失眠|夜|晚上|深夜|清醒|困|熬夜|作息|精神|数羊|梦|起床|醒来|休息")
 HELP = {"A":"A7","D":"D5","S":"S3","L":"L2","B":"B3","G":"G3","Y":"Y4","W":"W4","T":"T6","Q":"Q1"}
 SIGNS = {"A":"A2","D":"D2","S":"S2","L":"L1","B":"B2"}
 TREAT = {"A":"A6","D":"D4","B":"B3"}
@@ -122,7 +123,18 @@ def grounded(text, citations):
 
 
 class Engine:
-    def __init__(self, language=True):
+    @classmethod
+    def local(cls):
+        try:
+            return cls(retriever="hybrid")
+        except (FileNotFoundError, ImportError):
+            return cls()
+
+    def __init__(self, language=True, retriever="lexical"):
+        if retriever not in ("lexical", "semantic", "hybrid"):
+            raise ValueError(retriever)
+        self.retriever = retriever
+        self.semantic = None
         self.language = language
         if (not all((CACHE / n).exists() for n in ["idf.npy","chunks.npz","vocab.json","qa.npz"])
                 or not (DATA / "stats.json").exists()
@@ -131,12 +143,33 @@ class Engine:
         self.stats = read(DATA / "stats.json")
         self.docs, self.sources = cards(), sources()
         self.ids = list(self.docs)
+        if retriever != "lexical":
+            from semantic import SemanticIndex
+            self.semantic = SemanticIndex(self.docs)
         self.tf = vectorizer(read(CACHE / "vocab.json"))
         self.tf.idf_ = np.load(CACHE / "idf.npy")
         self.matrix = load_npz(CACHE / "chunks.npz")
         self.alias = [(a, i) for i,d in enumerate(self.docs.values()) for a in d["aliases"]]
 
     def rank(self, question, enhanced):
+        if enhanced and self.semantic is not None:
+            dense = self.semantic.scores(question)
+            if self.retriever == "semantic":
+                i = int(np.argmax(dense))
+                return self.ids[i], float(dense[i])
+            key, score = self.lexical_rank(question, enhanced)
+            i = int(np.argmax(dense))
+            # Reject incidental keyword matches, e.g. a phone file transfer.
+            if dense[i] < .41 and not re.search(r"[A-Za-z]{2,}", question):
+                return key, 0.0
+            if score < .20 and dense[i] >= .48:
+                return self.ids[i], float(dense[i])
+            if score < .50 and dense[i] >= .54 and dense[i] - dense[self.ids.index(key)] > .03:
+                return self.ids[i], float(dense[i])
+            return key, score
+        return self.lexical_rank(question, enhanced)
+
+    def lexical_rank(self, question, enhanced):
         if enhanced and self.language:
             question = expand(question)
         q = clean(question)
@@ -170,7 +203,7 @@ class Engine:
 
     def retrieve(self, q, history, enhanced=True, cutoff=None):
         if cutoff is None:
-            cutoff = .20 if enhanced else .095
+            cutoff = (.50 if self.retriever == "semantic" else .20) if enhanced else .095
         parts = [s.strip(" ，,") for s in SPLIT.split(q) if clean(s)] if enhanced else [q]
         previous = None
         if enhanced and history:
@@ -210,6 +243,10 @@ class Engine:
                     else:
                         continue
                     score = val
+            if (enhanced and self.retriever == "hybrid" and key in ("L3", "L4")
+                    and not SLEEP_CONTEXT.search(word) and not (previous and previous.startswith("L"))
+                    and not re.search("蓝光|屏幕|咖啡因|饮料|浓茶", word)):
+                continue
             if score is None:
                 picked[key] = None
             elif score>=cutoff:

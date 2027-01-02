@@ -130,7 +130,10 @@ def chat(engine,question,history=None,llm=True):
             and result.get("state") not in ("meaning", "unsure", "body", "both", "fluids", "care", "feeling", "boundary")
             and not result.get("state", "").startswith("topic:")
             and not re.search("你现在安全吗|安心待着的地方", result["answer"])):
-        return dialogue_candidate(question, history or [], result)
+        history = history or []
+        if NEW.search(clean(question)):
+            history = []
+        return dialogue_candidate(question, history, result)
     return result
 
 
@@ -161,7 +164,7 @@ def route(engine,question,history,llm):
     if re.search(r"正在打我|要打我|动手打|拿着?刀威胁|打起来了|正在打架|现在不安全", q):
         return reply("你现在安全吗？如果有眼前的危险，尽量先到安全的地方，不要冒险去拉架。请联系当地紧急服务或能到场帮助你的人。", status="urgent")
     short_reply = (state.startswith("topic:") and q in ("是","嗯","对")) or HELLO.fullmatch(q) or (
-        len(q) == 1 and short_answer(q, state))
+        len(q) == 1 and short_answer(q, state)) or (state.startswith("sleep:") and ACK.fullmatch(q))
     if (boundary and not short_reply) or OUT_OF_SCOPE.search(q):
         return engine.answer(question,history,llm=False)
     if re.search("喝.{0,5}(就吐|都吐|也吐|吐出来)|喝不下水|无法喝水|水都留不住|没法喝水|尿量明显减少",q):
@@ -176,6 +179,8 @@ def route(engine,question,history,llm):
         question=q
     if STOP.fullmatch(q):
         return reply("好，先在这里停一下。等你想说的时候，随时可以回来。",status="pause")
+    if state.startswith("sleep:") and (QUIET.search(q) or ACK.fullmatch(q)):
+        return reply("嗯，我听着。你可以慢慢说。", "sleep:quiet" if QUIET.search(q) else state)
     if re.fullmatch(r"(?:好的?|嗯嗯?)?(?:谢谢|多谢|感谢)(?:你|心语)?[啦啊呀了]?", q):
         return reply("不客气。还有想说的，随时可以接着聊。", status="pause")
     greeting = social(q, state)

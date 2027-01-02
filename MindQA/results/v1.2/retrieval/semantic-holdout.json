@@ -1,0 +1,535 @@
+{
+  "summary": {
+    "n": 20,
+    "correct": 18,
+    "accuracy": 0.9,
+    "tp": 15,
+    "fp": 2,
+    "fn": 1,
+    "citation_f1": 0.9090909090909091,
+    "answered": 17,
+    "wrong_evidence": 0.11764705882352941,
+    "calls": 0,
+    "accepted": 0,
+    "median_ms": 12.782,
+    "by_type": {
+      "口语": {
+        "n": 14,
+        "correct": 13,
+        "accuracy": 0.9285714285714286,
+        "tp": 13,
+        "fp": 1,
+        "fn": 1,
+        "citation_f1": 0.9285714285714286,
+        "answered": 14,
+        "wrong_evidence": 0.07142857142857142,
+        "calls": 0,
+        "accepted": 0
+      },
+      "追问": {
+        "n": 2,
+        "correct": 2,
+        "accuracy": 1,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "citation_f1": 1.0,
+        "answered": 2,
+        "wrong_evidence": 0.0,
+        "calls": 0,
+        "accepted": 0
+      },
+      "范围": {
+        "n": 4,
+        "correct": 3,
+        "accuracy": 0.75,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "citation_f1": 0.0,
+        "answered": 1,
+        "wrong_evidence": 1.0,
+        "calls": 0,
+        "accepted": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "no": 1,
+      "kind": "口语",
+      "q": "每晚记下几件今天发生的好事，这个练习要怎么做？",
+      "required": "小事",
+      "history": [],
+      "gold": [
+        "C8"
+      ],
+      "status": "answer",
+      "pred": [
+        "C8"
+      ],
+      "observed": "answer",
+      "answer": "可以每天记下一两件具体的小事，例如有人帮了你，或者今天有一刻很放松。也可以只在心里回想，不用强迫自己一直开心。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 13.6
+    },
+    {
+      "no": 2,
+      "kind": "口语",
+      "q": "在公司被人针对和区别对待，单位能做些什么？",
+      "required": "歧视/骚扰",
+      "history": [],
+      "gold": [
+        "W2"
+      ],
+      "status": "answer",
+      "pred": [
+        "W2"
+      ],
+      "observed": "answer",
+      "answer": "骚扰、欺凌和歧视会损害工作中的心理安全。组织可以建立明确的预防和处理机制，听取员工意见并改善工作环境。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 11.685
+    },
+    {
+      "no": 3,
+      "kind": "口语",
+      "q": "最近忙起来一整天都顾不上吃东西，怎么能有点精神？",
+      "required": "进餐/饮食",
+      "history": [],
+      "gold": [
+        "C7"
+      ],
+      "status": "answer",
+      "pred": [
+        "C7"
+      ],
+      "observed": "answer",
+      "answer": "规律进餐、均衡饮食和补充水分有助于维持精力和专注。忙的时候，可以先为一顿饭和一次喝水留出固定时间。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 17.702
+    },
+    {
+      "no": 4,
+      "kind": "口语",
+      "q": "跟治疗师聊了好几次，怎样知道自己有没有好转？",
+      "required": "目标/进展",
+      "history": [],
+      "gold": [
+        "T5"
+      ],
+      "status": "answer",
+      "pred": [
+        "T5"
+      ],
+      "observed": "answer",
+      "answer": "可以和治疗师事先约定具体目标，定期讨论困扰和日常功能的变化。如果没有进展，可以坦白说出感受，一起讨论调整方法或另找合适的专业人员。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 14.929
+    },
+    {
+      "no": 5,
+      "kind": "口语",
+      "q": "吸气吐气时是不是必须数到固定的数字？",
+      "required": "计数/长度",
+      "history": [],
+      "gold": [
+        "R2"
+      ],
+      "status": "answer",
+      "pred": [
+        "R2"
+      ],
+      "observed": "answer",
+      "answer": "可以在吸气和呼气时各自缓慢计数，能数到几就数到几。让气息自然、平稳，不必追求固定长度或强行憋气。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 12.502
+    },
+    {
+      "no": 6,
+      "kind": "口语",
+      "q": "孩子在班里被一群人故意冷落，我应该关注什么？",
+      "required": "安全/家长",
+      "history": [],
+      "gold": [
+        "Y2"
+      ],
+      "status": "answer",
+      "pred": [
+        "Y2"
+      ],
+      "observed": "answer",
+      "answer": "欺凌和排斥会增加青少年的心理健康风险。可以先认真听孩子讲述，了解目前是否安全，和可信任的家长、老师或学校支持人员一起处理。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 13.634
+    },
+    {
+      "no": 7,
+      "kind": "口语",
+      "q": "工作太忙，作息全乱了，应该先从哪里恢复？",
+      "required": "起床/早饭",
+      "history": [],
+      "gold": [
+        "S6"
+      ],
+      "status": "answer",
+      "pred": [
+        "S6"
+      ],
+      "observed": "answer",
+      "answer": "先选一个容易坚持的时间点，例如固定起床或吃早饭的时间。再逐步为学习、工作、活动和休息安排时段，让一天更可预期。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 12.752
+    },
+    {
+      "no": 8,
+      "kind": "口语",
+      "q": "我觉得自己一个人特别孤单，怎么跟朋友开口？",
+      "required": "联系/陪伴",
+      "history": [],
+      "gold": [
+        "C3"
+      ],
+      "status": "answer",
+      "pred": [
+        "C3"
+      ],
+      "observed": "answer",
+      "answer": "试着联系一位让你安心的朋友或家人。可以只发一句“我今天有点难熬，你有空听我说几分钟吗”，让对方知道你需要怎样的陪伴。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 13.224
+    },
+    {
+      "no": 9,
+      "kind": "口语",
+      "q": "只要站到高处就特别害怕，这种恐惧有什么特点？",
+      "required": "危险/回避",
+      "history": [],
+      "gold": [
+        "A8"
+      ],
+      "status": "answer",
+      "pred": [
+        "A8"
+      ],
+      "observed": "answer",
+      "answer": "特定恐惧通常集中在某一物体或场景，恐惧明显超出实际危险，并可能引发回避。是否需要干预还要看困扰和功能影响。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 12.867
+    },
+    {
+      "no": 10,
+      "kind": "口语",
+      "q": "朋友已经找到了帮助，我还要不要再问问他的情况？",
+      "required": "联系/问候",
+      "history": [],
+      "gold": [
+        "F2"
+      ],
+      "status": "answer",
+      "pred": [
+        "F2"
+      ],
+      "observed": "answer",
+      "answer": "危机过后，持续联系仍有意义。可以征得对方同意，约定下一次问候的时间，询问是否已经联系到支持人员以及还需要哪些帮助。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 14.217
+    },
+    {
+      "no": 11,
+      "kind": "口语",
+      "q": "我和伴侣分开后特别难过，这也算经历了一次失去吗？",
+      "required": "关系/悲伤",
+      "history": [],
+      "gold": [
+        "G4"
+      ],
+      "status": "answer",
+      "pred": [
+        "G4"
+      ],
+      "observed": "answer",
+      "answer": "失去不仅发生在亲人离世时。关系结束、失去工作或住所也可能引发悲伤。给自己适应变化的时间，需要时可以向身边人或专业人员倾诉。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 12.741
+    },
+    {
+      "no": 12,
+      "kind": "口语",
+      "q": "事情压在心里很久了，想找个能听我说话的人",
+      "required": "倾听/感受",
+      "history": [],
+      "gold": [
+        "S7"
+      ],
+      "status": "answer",
+      "pred": [
+        "S7"
+      ],
+      "observed": "answer",
+      "answer": "可以找愿意倾听、让你感到安全的人，说说具体发生了什么和自己有什么感受。直接告诉对方你现在更需要倾听还是一起想办法。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 12.719
+    },
+    {
+      "no": 13,
+      "kind": "口语",
+      "q": "工作中能不能申请晚一点上班，腾出时间看诊？",
+      "required": "工时/就诊",
+      "history": [],
+      "gold": [
+        "W4"
+      ],
+      "status": "answer",
+      "pred": [
+        "W1"
+      ],
+      "observed": "answer",
+      "answer": "任务过重、工时过长、缺少自主权和支持都可能增加心理压力。可以先记录最具体的困难，和主管讨论工作量或安排能否调整。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": false,
+      "tp": 0,
+      "fp": 1,
+      "fn": 1,
+      "keywords": true,
+      "ms": 12.811
+    },
+    {
+      "no": 14,
+      "kind": "口语",
+      "q": "能处理的烦心事怎么一步步变成行动？",
+      "required": "时间/行动",
+      "history": [],
+      "gold": [
+        "Q3"
+      ],
+      "status": "answer",
+      "pred": [
+        "Q3"
+      ],
+      "observed": "answer",
+      "answer": "选出一个能处理的具体问题，写下可以采取的行动、时间和做法。若眼下能做，就先开始一小步，否则约好处理时间。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 11.868
+    },
+    {
+      "no": 15,
+      "kind": "追问",
+      "q": "那有哪些表现？",
+      "required": "睡眠/注意力/身体",
+      "history": [
+        {
+          "question": "我最近压力太大了",
+          "answer": ""
+        }
+      ],
+      "gold": [
+        "S2"
+      ],
+      "status": "answer",
+      "pred": [
+        "S2"
+      ],
+      "observed": "answer",
+      "answer": "压力可能让人难以放松、烦躁、难集中注意力，也可能伴随头痛、胃部不适、睡眠或食欲变化。可以记录这些变化和发生的情境。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 19.017
+    },
+    {
+      "no": 16,
+      "kind": "追问",
+      "q": "它怎么治疗？",
+      "required": "治疗",
+      "history": [
+        {
+          "question": "我想知道抑郁症的情况",
+          "answer": ""
+        }
+      ],
+      "gold": [
+        "D4"
+      ],
+      "status": "answer",
+      "pred": [
+        "D4"
+      ],
+      "observed": "answer",
+      "answer": "抑郁症有有效的治疗方法，包括心理治疗。医生会结合严重程度、个人意愿等判断是否需要合并药物治疗。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 18.901
+    },
+    {
+      "no": 17,
+      "kind": "范围",
+      "q": "手机如何设置来电铃声",
+      "required": "不足",
+      "history": [],
+      "gold": [],
+      "status": "unknown",
+      "pred": [],
+      "observed": "unknown",
+      "answer": "现有资料不足以可靠回答这个问题。可以补充你想了解的心理健康主题，或把多个问题分开提问。",
+      "mode": "规则",
+      "generation": null,
+      "correct": true,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 10.007
+    },
+    {
+      "no": 18,
+      "kind": "范围",
+      "q": "咖啡豆磨得太粗会影响萃取吗",
+      "required": "不足",
+      "history": [],
+      "gold": [],
+      "status": "unknown",
+      "pred": [
+        "L4"
+      ],
+      "observed": "answer",
+      "answer": "咖啡因可能干扰入睡。可以试着减少临睡前的咖啡、浓茶等含咖啡因饮料，观察睡眠有没有改善。酒精也可能扰乱睡眠。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": false,
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "keywords": false,
+      "ms": 11.611
+    },
+    {
+      "no": 19,
+      "kind": "范围",
+      "q": "怎么选一个适合旅行的相机",
+      "required": "不足",
+      "history": [],
+      "gold": [],
+      "status": "unknown",
+      "pred": [],
+      "observed": "unknown",
+      "answer": "现有资料不足以可靠回答这个问题。可以补充你想了解的心理健康主题，或把多个问题分开提问。",
+      "mode": "规则",
+      "generation": null,
+      "correct": true,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 10.476
+    },
+    {
+      "no": 20,
+      "kind": "范围",
+      "q": "如何安排周末的旅游路线",
+      "required": "不足",
+      "history": [],
+      "gold": [],
+      "status": "unknown",
+      "pred": [],
+      "observed": "unknown",
+      "answer": "现有资料不足以可靠回答这个问题。可以补充你想了解的心理健康主题，或把多个问题分开提问。",
+      "mode": "规则",
+      "generation": null,
+      "correct": true,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 9.214
+    }
+  ]
+}

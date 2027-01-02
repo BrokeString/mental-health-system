@@ -6,7 +6,7 @@ parser.add_argument("questions",nargs="+")
 parser.add_argument("--extract",action="store_true")
 parser.add_argument("--baseline",action="store_true")
 args=parser.parse_args()
-engine=Engine()
+engine=Engine() if args.baseline else Engine.local()
 history=[]
 for q in args.questions:
     r=(engine.answer(q,history,enhanced=False,llm=not args.extract) if args.baseline

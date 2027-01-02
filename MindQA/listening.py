@@ -166,7 +166,7 @@ def reflect(topic, q, recent, stage):
         return (f"嗯，明白了，你现在{denial[1]}。", "")
     if ACK.fullmatch(q):
         if recent and topic == "exam" and not stage:
-            return ("嗯，考试结果还没确定，担心却已经压在心上了。", "你最怕的是没通过之后会发生什么？")
+            return ("嗯，光是想到可能过不了，就已经很有压力了。", "")
         return ("嗯，我在听。你可以按自己的节奏接着说。", "")
     if re.search("想.{0,5}抱抱|想有人陪|想要一个拥抱", q):
         return ("嗯，你现在很想有人陪在身边，哪怕什么都不说。", "")
@@ -179,7 +179,7 @@ def reflect(topic, q, recent, stage):
         if duration and recent:
             return (f"{duration[0]}的相处，里面有很多只有你们两个人才知道的日常。", "")
         if re.search("分手|分开|失恋", q):
-            return ("听到分手这两个字，这段感情接下来会怎样，一下子就不确定了。", "")
+            return ("听到对方提分手，心里可能一下子很乱。", "")
         return ("", "")
     if topic == "parents":
         if WISH.search(q):
@@ -222,7 +222,7 @@ def reflect(topic, q, recent, stage):
                 return ("可以先核对学校公布的成绩和后续安排，把还不确定的地方列出来问任课老师。", "")
             return ("先选一件眼下能做的小事。如果还在备考，可以从一道没弄懂的题开始，给自己留出休息的时间。", "")
         if "失望" in q and re.search("爸妈|父母|家人|家里|他们", q):
-            return ("这场考试让你牵挂的还有家里人的反应。你很在意他们，也害怕让他们失望。", "如果能让他们听懂你现在的感受，你最想告诉他们什么？")
+            return ("除了成绩，你还担心家里人会失望。", "如果能让他们听懂你现在的感受，你最想告诉他们什么？")
         if re.search("爸妈|父母|家人|家里", q) or ("他们" in q and any(PARENTS.search(h["question"]) for h in recent)):
             return ("听起来除了成绩，你还很在意家里人的反应。", "想到要和他们说起这次考试，你最担心听到什么？")
         if stage == "waiting":
@@ -286,8 +286,17 @@ def dialogue_candidate(question, history, result):
             break
     turns.reverse()
     facts = clean("".join(h["question"] for h in turns)) + q
-    free = bool(topic and draft.startswith(("这件事里", "我还不太确定", "我在听，慢慢说")))
-    quiet = free or "？" not in draft or state.endswith(":quiet")
+    quiet = "？" not in draft or state.endswith(":quiet")
+    if topic and turns and "？" in turns[-1]["answer"]:
+        quiet = True
+    if state.startswith("sleep:"):
+        turns = []
+        for turn in reversed(history[-6:]):
+            if not turn.get("state", "").startswith("sleep:"):
+                break
+            turns.insert(0, dict(question=turn["question"][:600], answer=turn["answer"][:500]))
+            if CHANGE.search(clean(turn["question"])):
+                break
     # If a follow-up involves a choice or a preference, preserve its meaning.
     anchors = []
     if topic:
@@ -305,6 +314,24 @@ def dialogue_candidate(question, history, result):
             if re.search(alternatives, draft):
                 anchors.append(alternatives)
     def review(text):
+        if re.search("心碎|互相指责|别勉强|下次别|别总|比.{1,10}更让|你刚才说|我听到了|让人头疼的常态", text):
+            return "用平实的语言回应，不夸大感受，不补充情节，不指责或命令用户。"
+        if topic and re.search("累得连|委屈得连|说不出话|说不出来|呼吸.{0,5}颤抖|说话都费劲", text):
+            if not re.search("说不出|说话|呼吸", facts):
+                return "用户只说了感受，去掉自行添加的身体反应。"
+        if text.startswith(("对方说", "用户说", "用户刚", "来访者", "这位用户", "对方刚", "你刚说", "你刚才提到")):
+            return "直接称呼用户为你，用第二人称回应。"
+        if re.search("借口|比什么都重要|无数种|真的真的|只写一句|陈述句|回应要点|考试阶段|具体细节|别让|你太|是因为|你还没准备好", text):
+            return "不要评判或猜测原因。用一句话回应用户明确说出的感受。"
+        if topic == "exam" and "？" in text and not re.search("备考|准备|复习|考完|等成绩|等分数", text):
+            return "如果要提问，只确认考试进度。"
+        if topic and text.startswith(("累，", "委屈，", "难过，", "疲惫，")):
+            return "把感受放进完整的句子里，直接回应用户。"
+        if topic == "exam" and ":waiting" not in state and ":result" not in state and re.search(
+                "等成绩|等分数|等结果|已经考完|考完了", text) and "？" not in text:
+            return "考试阶段还没确定，只回应用户已经说出的担忧。"
+        if topic == "exam" and ":waiting" in state and re.search("备考|复习|准备考试|还没考", text):
+            return "用户已经考完，正在等成绩。"
         if not re.fullmatch(r"[\u4e00-\u9fffAI，：、‘’“”。！？]{5,115}", text) or text[-1] not in "。！？":
             return "只写一到两句完整的中文，直接说给用户听，不加标题和格式。"
         if UNSAFE.search(text.replace("建议", "") if "建议" in draft else text) or re.search(
@@ -348,10 +375,27 @@ def dialogue_candidate(question, history, result):
         return ""
 
     focus = draft
-    if free:
-        focus = "保留谁对谁做了什么，回应这件事的难处。不要揣测原因，不要批评用户。"
+    guided = not topic and not state.startswith("sleep:")
+    if topic:
+        focus = "接住这句话，联系上文。"
+        if topic == "exam":
+            stage = state.removesuffix(":quiet").split(":")[-1]
+            focus += {"waiting": "已考完，等成绩。", "preparing": "正在备考。",
+                      "result": "已有考试结果。"}.get(stage, "可以询问是否考完。" if not quiet else "")
+        if ACTION.search(q) and not state.endswith(":quiet"):
+            focus += "用户想听建议，给一个贴合当前情况的小步骤。"
+        elif ACK.fullmatch(q):
+            focus += "简短回应，不替用户选择上一个问题的答案。"
+        if anchors:
+            focus += "保留这些信息：" + "、".join(group.split("|")[0] for group in anchors)
+    elif state.startswith("sleep:"):
+        focus = "回应睡不好这件事。"
+        if state == "sleep:pause":
+            focus += "用户重复提到睡不好，留出时间让用户继续说。"
+        if not quiet:
+            focus += "只问一个问题，问题要和以下选项对应：" + "、".join(result["options"])
     payload = dict(purpose="dialogue", question=question, turns=turns, focus=focus,
-                   quiet=quiet, guided=not topic, free=free, limit=128)
+                   quiet=quiet, guided=guided, limit=128)
     gen = generate_checked(payload, review)
     result["generation"] = gen
     if gen and gen["accepted"]:
@@ -389,7 +433,7 @@ def listening_turn(q, state, history):
     # Leave room for two responses between exploratory questions.
     asked = any("？" in h["answer"] for h in recent[:2]) or (
         history and (state == "listen" or state.startswith("talk:")) and "？" in history[-1]["answer"])
-    if "安全" not in followup and (quiet or asked):
+    if "安全" not in followup and (quiet or asked or (recent and topic == "exam" and WAITING.search(q))):
         followup = ""
     if followup and any(followup in h["answer"] for h in recent):
         followup = ""

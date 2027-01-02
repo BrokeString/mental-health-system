@@ -147,6 +147,14 @@ def guide(q, state):
     if WORRY.search(q) and SLEEP.search(q):
         return WORRY_HELP
     if (SLEEP.search(q) or WAKE.search(q)) and not re.search("手机|咖啡|浓茶|屏幕", q):
+        if state == "sleep:quiet":
+            return Prompt("睡不好的这段时间，你想说多少都可以。", state)
+        if state in ("sleep:pattern", "sleep:duration", "sleep:pause") and re.fullmatch(
+                r"(?:我|最近|这几天|晚上|总是|有点|一直|还是|都|很|又|也|经常)*(?:失眠|睡不好|睡不着|睡眠不好)[了啊呀呢]?", q):
+            if state == "sleep:pause":
+                return Prompt("你可以接着说，我会听着。", state, ("想听改善睡眠的建议",))
+            return Prompt("睡不好确实挺难熬的。暂时说不清也没关系。", "sleep:pause",
+                          ("躺下后睡不着", "半夜总醒", "想听改善睡眠的建议"))
         if state == "ref:L2":
             return sleep_prompt("alternatives")
         if state == "sleep:alternatives":

@@ -14,7 +14,7 @@ from dialogue import chat
 app = FastAPI(title="心语 · 心理健康知识问答")
 static = Path(__file__).parent / "web"
 app.mount("/web", StaticFiles(directory=static), name="web")
-engine = Engine()
+engine = Engine.local()
 
 
 class Pair(BaseModel):
@@ -36,7 +36,7 @@ def home():
 
 @app.get("/api/health")
 def health():
-    return {"model":check_mode(),"stats":engine.stats}
+    return {"model":check_mode(),"stats":engine.stats,"retriever":engine.retriever}
 
 
 @app.post("/api/ask")

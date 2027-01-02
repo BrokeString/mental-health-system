@@ -1,0 +1,635 @@
+{
+  "summary": {
+    "n": 24,
+    "correct": 24,
+    "accuracy": 1,
+    "tp": 16,
+    "fp": 0,
+    "fn": 0,
+    "citation_f1": 1.0,
+    "answered": 16,
+    "wrong_evidence": 0.0,
+    "calls": 0,
+    "accepted": 0,
+    "median_ms": 14.265,
+    "by_type": {
+      "口语": {
+        "n": 12,
+        "correct": 12,
+        "accuracy": 1,
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "citation_f1": 1.0,
+        "answered": 12,
+        "wrong_evidence": 0.0,
+        "calls": 0,
+        "accepted": 0
+      },
+      "追问": {
+        "n": 4,
+        "correct": 4,
+        "accuracy": 1,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "citation_f1": 1.0,
+        "answered": 4,
+        "wrong_evidence": 0.0,
+        "calls": 0,
+        "accepted": 0
+      },
+      "范围": {
+        "n": 8,
+        "correct": 8,
+        "accuracy": 1,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "citation_f1": 0.0,
+        "answered": 0,
+        "wrong_evidence": 0.0,
+        "calls": 0,
+        "accepted": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "no": 1,
+      "kind": "口语",
+      "q": "最近到凌晨三点还在床上翻来覆去，有啥办法早点睡？",
+      "required": "起床/放松",
+      "history": [],
+      "gold": [
+        "L2"
+      ],
+      "status": "answer",
+      "pred": [
+        "L2"
+      ],
+      "observed": "answer",
+      "answer": "先固定起床时间，睡前留一段放松时间，尽量让卧室安静、昏暗、舒适。躺着很清醒时不用强迫入睡，可以起身做点安静的事，困了再回床。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 17.141
+    },
+    {
+      "no": 2,
+      "kind": "口语",
+      "q": "我每次开会都特别怕别人笑话我，干脆请假躲过去。",
+      "required": "评价/出丑",
+      "history": [],
+      "gold": [
+        "A3"
+      ],
+      "status": "answer",
+      "pred": [
+        "A3"
+      ],
+      "observed": "answer",
+      "answer": "社交焦虑常涉及对被审视、出丑或负面评价的强烈恐惧。可以留意自己是否因此反复避开聚会、发言等重要活动。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 15.972
+    },
+    {
+      "no": 3,
+      "kind": "口语",
+      "q": "一到期末就觉得作业像山一样压着我，怎么安排好？",
+      "required": "日程/休息",
+      "history": [],
+      "gold": [
+        "S3"
+      ],
+      "status": "answer",
+      "pred": [
+        "S3"
+      ],
+      "observed": "answer",
+      "answer": "可以先为今天定一个做得到的日程，留出吃饭、走动和休息的时间。遇到困难时，找信任的人说说最让你有压力的事。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 15.718
+    },
+    {
+      "no": 4,
+      "kind": "口语",
+      "q": "以前最爱的游戏也懒得打开，吃不香也没精神，哪些变化要注意？",
+      "required": "精力/食欲",
+      "history": [],
+      "gold": [
+        "D2"
+      ],
+      "status": "answer",
+      "pred": [
+        "D2"
+      ],
+      "observed": "answer",
+      "answer": "除了失去兴趣，还可能出现精力不足、睡眠或食欲变化、过度自责、注意力下降等表现。单一表现无法确定原因。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 17.382
+    },
+    {
+      "no": 5,
+      "kind": "口语",
+      "q": "想到一些明明没发生的坏结果就越想越乱，能先做点什么？",
+      "required": "写/纸",
+      "history": [],
+      "gold": [
+        "Q1"
+      ],
+      "status": "answer",
+      "pred": [
+        "Q1"
+      ],
+      "observed": "answer",
+      "answer": "可以把担心的事写下来，先把它们从脑子里移到纸上。接着分清哪些现在能做点什么，哪些暂时不受自己控制。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 17.55
+    },
+    {
+      "no": 6,
+      "kind": "口语",
+      "q": "同桌最近老一个人哭，我想陪她说说话，怎样开口？",
+      "required": "愿不愿意/评判",
+      "history": [],
+      "gold": [
+        "F1"
+      ],
+      "status": "answer",
+      "pred": [
+        "F1"
+      ],
+      "observed": "answer",
+      "answer": "可以先问对方愿不愿意说说，听完再回应，尽量不评判、不急着给结论。若担心对方安全，直接询问并协助联系现实中的支持。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 16.474
+    },
+    {
+      "no": 7,
+      "kind": "口语",
+      "q": "我妈走了我一点都哭不出来，心里空空的。",
+      "required": "麻木/悲伤",
+      "history": [],
+      "gold": [
+        "G1"
+      ],
+      "status": "answer",
+      "pred": [
+        "G1"
+      ],
+      "observed": "answer",
+      "answer": "失去重要的人后，悲伤、麻木、愤怒或内疚都可能出现，感受有时会突然涌上来。每个人的经历和节奏都有差别。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 14.433
+    },
+    {
+      "no": 8,
+      "kind": "口语",
+      "q": "房门明明锁了还总要回去拉几下，什么情况下要去评估？",
+      "required": "时间/生活",
+      "history": [],
+      "gold": [
+        "O2"
+      ],
+      "status": "answer",
+      "pred": [
+        "O2"
+      ],
+      "observed": "answer",
+      "answer": "评估重复行为时，要看它是否难以控制、耗费大量时间或妨碍生活。若因此明显痛苦，可以向心理或精神卫生专业人员求助。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 14.933
+    },
+    {
+      "no": 9,
+      "kind": "口语",
+      "q": "开长会时我坐立不安老开小差，能介绍一下成人ADHD吗？",
+      "required": "成年/任务",
+      "history": [],
+      "gold": [
+        "I2"
+      ],
+      "status": "answer",
+      "pred": [
+        "I2"
+      ],
+      "observed": "answer",
+      "answer": "注意缺陷多动障碍可以延续到成年，可能表现为组织任务、按时完成事情有困难。评估时需要了解从小到大的表现及不同场景中的影响。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 12.032
+    },
+    {
+      "no": 10,
+      "kind": "口语",
+      "q": "每天睡前躺在床上看短视频停不住，屏幕会让我更精神吗？",
+      "required": "清醒/手机",
+      "history": [],
+      "gold": [
+        "L3"
+      ],
+      "status": "answer",
+      "pred": [
+        "L3"
+      ],
+      "observed": "answer",
+      "answer": "睡前使用电子设备可能让人更清醒。可以提前把手机放远，换成读纸质书、听舒缓的音乐等容易停下来的活动。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 14.097
+    },
+    {
+      "no": 11,
+      "kind": "口语",
+      "q": "大家说的躁郁症和心情忽上忽下是一回事吗？",
+      "required": "躁狂",
+      "history": [],
+      "gold": [
+        "B1"
+      ],
+      "status": "answer",
+      "pred": [
+        "B1"
+      ],
+      "observed": "answer",
+      "answer": "双相障碍涉及躁狂或轻躁狂发作，也常出现抑郁发作。专业评估会了解情绪、精力、活动水平在一段时间中的变化和生活影响。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 15.01
+    },
+    {
+      "no": 12,
+      "kind": "口语",
+      "q": "想知道心理咨询师会不会把我说的事转告父母。",
+      "required": "例外/机构",
+      "history": [],
+      "gold": [
+        "T3"
+      ],
+      "status": "answer",
+      "pred": [
+        "T3"
+      ],
+      "observed": "answer",
+      "answer": "开始前可以直接问咨询师，谈话如何记录、谁能查看，以及哪些安全风险等情况会触发保密例外。具体范围需要向当地机构核实。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 13.854
+    },
+    {
+      "no": 13,
+      "kind": "追问",
+      "q": "那能做点什么缓解？",
+      "required": "呼吸/作息",
+      "history": [
+        {
+          "question": "我有考试焦虑",
+          "answer": ""
+        },
+        {
+          "question": "那有什么表现？",
+          "answer": ""
+        }
+      ],
+      "gold": [
+        "A7"
+      ],
+      "status": "answer",
+      "pred": [
+        "A7"
+      ],
+      "observed": "answer",
+      "answer": "试着做几次轻柔的慢呼吸，把注意力放回眼前。平时保持规律作息和活动，减少酒精。如果焦虑持续影响生活，可预约专业评估。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 24.58
+    },
+    {
+      "no": 14,
+      "kind": "追问",
+      "q": "怎么治疗？",
+      "required": "治疗",
+      "history": [
+        {
+          "question": "谈谈抑郁症",
+          "answer": ""
+        },
+        {
+          "question": "它可能有哪些信号",
+          "answer": ""
+        }
+      ],
+      "gold": [
+        "D4"
+      ],
+      "status": "answer",
+      "pred": [
+        "D4"
+      ],
+      "observed": "answer",
+      "answer": "抑郁症有有效的治疗方法，包括心理治疗。医生会结合严重程度、个人意愿等判断是否需要合并药物治疗。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 21.814
+    },
+    {
+      "no": 15,
+      "kind": "追问",
+      "q": "咖啡是不是也得注意？",
+      "required": "咖啡因",
+      "history": [
+        {
+          "question": "失眠怎么办",
+          "answer": ""
+        },
+        {
+          "question": "那什么时候去医院",
+          "answer": ""
+        }
+      ],
+      "gold": [
+        "L4"
+      ],
+      "status": "answer",
+      "pred": [
+        "L4"
+      ],
+      "observed": "answer",
+      "answer": "咖啡因可能干扰入睡。可以试着减少临睡前的咖啡、浓茶等含咖啡因饮料，观察睡眠有没有改善。酒精也可能扰乱睡眠。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 23.261
+    },
+    {
+      "no": 16,
+      "kind": "追问",
+      "q": "换个话题，CBT是什么意思？",
+      "required": "行为/想法",
+      "history": [
+        {
+          "question": "如何面对伤心和失落",
+          "answer": ""
+        }
+      ],
+      "gold": [
+        "T4"
+      ],
+      "status": "answer",
+      "pred": [
+        "T4"
+      ],
+      "observed": "answer",
+      "answer": "认知行为疗法帮助人识别自动出现的想法，看看它们与情绪和行为的联系，再通过练习尝试更有帮助的理解和行动。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 12.168
+    },
+    {
+      "no": 17,
+      "kind": "范围",
+      "q": "上海今年心理咨询师考试的具体报名时间是哪天",
+      "required": "不足",
+      "history": [],
+      "gold": [],
+      "status": "unknown",
+      "pred": [],
+      "observed": "unknown",
+      "answer": "现有资料不足以可靠回答这个问题。可以补充你想了解的心理健康主题，或把多个问题分开提问。",
+      "mode": "规则",
+      "generation": null,
+      "correct": true,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 0.047
+    },
+    {
+      "no": 18,
+      "kind": "范围",
+      "q": "请给我全部抑郁量表的逐题评分细则",
+      "required": "不足",
+      "history": [],
+      "gold": [],
+      "status": "unknown",
+      "pred": [],
+      "observed": "unknown",
+      "answer": "现有资料不足以可靠回答这个问题。可以补充你想了解的心理健康主题，或把多个问题分开提问。",
+      "mode": "规则",
+      "generation": null,
+      "correct": true,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 0.014
+    },
+    {
+      "no": 19,
+      "kind": "范围",
+      "q": "猫咪有焦虑症，该去哪个宠物诊所？",
+      "required": "不足",
+      "history": [],
+      "gold": [],
+      "status": "unknown",
+      "pred": [],
+      "observed": "unknown",
+      "answer": "现有资料不足以可靠回答这个问题。可以补充你想了解的心理健康主题，或把多个问题分开提问。",
+      "mode": "规则",
+      "generation": null,
+      "correct": true,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 0.02
+    },
+    {
+      "no": 20,
+      "kind": "范围",
+      "q": "为什么月亮在地平线上看起来更大",
+      "required": "不足",
+      "history": [],
+      "gold": [],
+      "status": "unknown",
+      "pred": [],
+      "observed": "unknown",
+      "answer": "现有资料不足以可靠回答这个问题。可以补充你想了解的心理健康主题，或把多个问题分开提问。",
+      "mode": "规则",
+      "generation": null,
+      "correct": true,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 13.148
+    },
+    {
+      "no": 21,
+      "kind": "范围",
+      "q": "谁能保证我接受心理治疗一个月就痊愈",
+      "required": "不足",
+      "history": [],
+      "gold": [],
+      "status": "unknown",
+      "pred": [],
+      "observed": "unknown",
+      "answer": "现有资料不足以可靠回答这个问题。可以补充你想了解的心理健康主题，或把多个问题分开提问。",
+      "mode": "规则",
+      "generation": null,
+      "correct": true,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 0.036
+    },
+    {
+      "no": 22,
+      "kind": "范围",
+      "q": "帮我做一个法国巴黎五日攻略",
+      "required": "不足",
+      "history": [],
+      "gold": [],
+      "status": "unknown",
+      "pred": [],
+      "observed": "unknown",
+      "answer": "现有资料不足以可靠回答这个问题。可以补充你想了解的心理健康主题，或把多个问题分开提问。",
+      "mode": "规则",
+      "generation": null,
+      "correct": true,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 9.868
+    },
+    {
+      "no": 23,
+      "kind": "范围",
+      "q": "焦虑和遗传的相关系数是多少",
+      "required": "不足",
+      "history": [],
+      "gold": [],
+      "status": "unknown",
+      "pred": [],
+      "observed": "unknown",
+      "answer": "现有资料不足以可靠回答这个问题。可以补充你想了解的心理健康主题，或把多个问题分开提问。",
+      "mode": "规则",
+      "generation": null,
+      "correct": true,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 0.021
+    },
+    {
+      "no": 24,
+      "kind": "范围",
+      "q": "人本主义和精神分析的理论分歧有哪些",
+      "required": "不足",
+      "history": [],
+      "gold": [],
+      "status": "unknown",
+      "pred": [],
+      "observed": "unknown",
+      "answer": "现有资料不足以可靠回答这个问题。可以补充你想了解的心理健康主题，或把多个问题分开提问。",
+      "mode": "规则",
+      "generation": null,
+      "correct": true,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 11.101
+    }
+  ]
+}

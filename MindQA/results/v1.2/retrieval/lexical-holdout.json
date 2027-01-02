@@ -1,0 +1,521 @@
+{
+  "summary": {
+    "n": 20,
+    "correct": 9,
+    "accuracy": 0.45,
+    "tp": 7,
+    "fp": 3,
+    "fn": 9,
+    "citation_f1": 0.5384615384615384,
+    "answered": 10,
+    "wrong_evidence": 0.3,
+    "calls": 0,
+    "accepted": 0,
+    "median_ms": 1.361,
+    "by_type": {
+      "口语": {
+        "n": 14,
+        "correct": 5,
+        "accuracy": 0.35714285714285715,
+        "tp": 5,
+        "fp": 1,
+        "fn": 9,
+        "citation_f1": 0.5,
+        "answered": 6,
+        "wrong_evidence": 0.16666666666666666,
+        "calls": 0,
+        "accepted": 0
+      },
+      "追问": {
+        "n": 2,
+        "correct": 2,
+        "accuracy": 1,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "citation_f1": 1.0,
+        "answered": 2,
+        "wrong_evidence": 0.0,
+        "calls": 0,
+        "accepted": 0
+      },
+      "范围": {
+        "n": 4,
+        "correct": 2,
+        "accuracy": 0.5,
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "citation_f1": 0.0,
+        "answered": 2,
+        "wrong_evidence": 1.0,
+        "calls": 0,
+        "accepted": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "no": 1,
+      "kind": "口语",
+      "q": "每晚记下几件今天发生的好事，这个练习要怎么做？",
+      "required": "小事",
+      "history": [],
+      "gold": [
+        "C8"
+      ],
+      "status": "answer",
+      "pred": [],
+      "observed": "unknown",
+      "answer": "现有资料不足以可靠回答这个问题。可以补充你想了解的心理健康主题，或把多个问题分开提问。",
+      "mode": "规则",
+      "generation": null,
+      "correct": false,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "keywords": false,
+      "ms": 2.29
+    },
+    {
+      "no": 2,
+      "kind": "口语",
+      "q": "在公司被人针对和区别对待，单位能做些什么？",
+      "required": "歧视/骚扰",
+      "history": [],
+      "gold": [
+        "W2"
+      ],
+      "status": "answer",
+      "pred": [],
+      "observed": "unknown",
+      "answer": "现有资料不足以可靠回答这个问题。可以补充你想了解的心理健康主题，或把多个问题分开提问。",
+      "mode": "规则",
+      "generation": null,
+      "correct": false,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "keywords": false,
+      "ms": 1.994
+    },
+    {
+      "no": 3,
+      "kind": "口语",
+      "q": "最近忙起来一整天都顾不上吃东西，怎么能有点精神？",
+      "required": "进餐/饮食",
+      "history": [],
+      "gold": [
+        "C7"
+      ],
+      "status": "answer",
+      "pred": [],
+      "observed": "unknown",
+      "answer": "现有资料不足以可靠回答这个问题。可以补充你想了解的心理健康主题，或把多个问题分开提问。",
+      "mode": "规则",
+      "generation": null,
+      "correct": false,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "keywords": false,
+      "ms": 1.419
+    },
+    {
+      "no": 4,
+      "kind": "口语",
+      "q": "跟治疗师聊了好几次，怎样知道自己有没有好转？",
+      "required": "目标/进展",
+      "history": [],
+      "gold": [
+        "T5"
+      ],
+      "status": "answer",
+      "pred": [
+        "T2"
+      ],
+      "observed": "answer",
+      "answer": "可以了解对方的专业训练、擅长的问题、治疗方法和收费方式。交流时也留意自己能否放心提问，双方能否一起确定目标。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": false,
+      "tp": 0,
+      "fp": 1,
+      "fn": 1,
+      "keywords": true,
+      "ms": 1.464
+    },
+    {
+      "no": 5,
+      "kind": "口语",
+      "q": "吸气吐气时是不是必须数到固定的数字？",
+      "required": "计数/长度",
+      "history": [],
+      "gold": [
+        "R2"
+      ],
+      "status": "answer",
+      "pred": [
+        "R2"
+      ],
+      "observed": "answer",
+      "answer": "可以在吸气和呼气时各自缓慢计数，能数到几就数到几。让气息自然、平稳，不必追求固定长度或强行憋气。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 1.164
+    },
+    {
+      "no": 6,
+      "kind": "口语",
+      "q": "孩子在班里被一群人故意冷落，我应该关注什么？",
+      "required": "安全/家长",
+      "history": [],
+      "gold": [
+        "Y2"
+      ],
+      "status": "answer",
+      "pred": [
+        "Y2"
+      ],
+      "observed": "answer",
+      "answer": "欺凌和排斥会增加青少年的心理健康风险。可以先认真听孩子讲述，了解目前是否安全，和可信任的家长、老师或学校支持人员一起处理。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 1.363
+    },
+    {
+      "no": 7,
+      "kind": "口语",
+      "q": "工作太忙，作息全乱了，应该先从哪里恢复？",
+      "required": "起床/早饭",
+      "history": [],
+      "gold": [
+        "S6"
+      ],
+      "status": "answer",
+      "pred": [
+        "S6"
+      ],
+      "observed": "answer",
+      "answer": "先选一个容易坚持的时间点，例如固定起床或吃早饭的时间。再逐步为学习、工作、活动和休息安排时段，让一天更可预期。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 1.278
+    },
+    {
+      "no": 8,
+      "kind": "口语",
+      "q": "我觉得自己一个人特别孤单，怎么跟朋友开口？",
+      "required": "联系/陪伴",
+      "history": [],
+      "gold": [
+        "C3"
+      ],
+      "status": "answer",
+      "pred": [
+        "C3"
+      ],
+      "observed": "answer",
+      "answer": "试着联系一位让你安心的朋友或家人。可以只发一句“我今天有点难熬，你有空听我说几分钟吗”，让对方知道你需要怎样的陪伴。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 1.779
+    },
+    {
+      "no": 9,
+      "kind": "口语",
+      "q": "只要站到高处就特别害怕，这种恐惧有什么特点？",
+      "required": "危险/回避",
+      "history": [],
+      "gold": [
+        "A8"
+      ],
+      "status": "answer",
+      "pred": [],
+      "observed": "unknown",
+      "answer": "现有资料不足以可靠回答这个问题。可以补充你想了解的心理健康主题，或把多个问题分开提问。",
+      "mode": "规则",
+      "generation": null,
+      "correct": false,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "keywords": false,
+      "ms": 1.302
+    },
+    {
+      "no": 10,
+      "kind": "口语",
+      "q": "朋友已经找到了帮助，我还要不要再问问他的情况？",
+      "required": "联系/问候",
+      "history": [],
+      "gold": [
+        "F2"
+      ],
+      "status": "answer",
+      "pred": [],
+      "observed": "unknown",
+      "answer": "现有资料不足以可靠回答这个问题。可以补充你想了解的心理健康主题，或把多个问题分开提问。",
+      "mode": "规则",
+      "generation": null,
+      "correct": false,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "keywords": false,
+      "ms": 1.359
+    },
+    {
+      "no": 11,
+      "kind": "口语",
+      "q": "我和伴侣分开后特别难过，这也算经历了一次失去吗？",
+      "required": "关系/悲伤",
+      "history": [],
+      "gold": [
+        "G4"
+      ],
+      "status": "answer",
+      "pred": [],
+      "observed": "unknown",
+      "answer": "现有资料不足以可靠回答这个问题。可以补充你想了解的心理健康主题，或把多个问题分开提问。",
+      "mode": "规则",
+      "generation": null,
+      "correct": false,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "keywords": false,
+      "ms": 1.106
+    },
+    {
+      "no": 12,
+      "kind": "口语",
+      "q": "事情压在心里很久了，想找个能听我说话的人",
+      "required": "倾听/感受",
+      "history": [],
+      "gold": [
+        "S7"
+      ],
+      "status": "answer",
+      "pred": [],
+      "observed": "unknown",
+      "answer": "现有资料不足以可靠回答这个问题。可以补充你想了解的心理健康主题，或把多个问题分开提问。",
+      "mode": "规则",
+      "generation": null,
+      "correct": false,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "keywords": false,
+      "ms": 1.127
+    },
+    {
+      "no": 13,
+      "kind": "口语",
+      "q": "工作中能不能申请晚一点上班，腾出时间看诊？",
+      "required": "工时/就诊",
+      "history": [],
+      "gold": [
+        "W4"
+      ],
+      "status": "answer",
+      "pred": [],
+      "observed": "unknown",
+      "answer": "现有资料不足以可靠回答这个问题。可以补充你想了解的心理健康主题，或把多个问题分开提问。",
+      "mode": "规则",
+      "generation": null,
+      "correct": false,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "keywords": false,
+      "ms": 1.032
+    },
+    {
+      "no": 14,
+      "kind": "口语",
+      "q": "能处理的烦心事怎么一步步变成行动？",
+      "required": "时间/行动",
+      "history": [],
+      "gold": [
+        "Q3"
+      ],
+      "status": "answer",
+      "pred": [
+        "Q3"
+      ],
+      "observed": "answer",
+      "answer": "选出一个能处理的具体问题，写下可以采取的行动、时间和做法。若眼下能做，就先开始一小步，否则约好处理时间。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 1.0
+    },
+    {
+      "no": 15,
+      "kind": "追问",
+      "q": "那有哪些表现？",
+      "required": "睡眠/注意力/身体",
+      "history": [
+        {
+          "question": "我最近压力太大了",
+          "answer": ""
+        }
+      ],
+      "gold": [
+        "S2"
+      ],
+      "status": "answer",
+      "pred": [
+        "S2"
+      ],
+      "observed": "answer",
+      "answer": "压力可能让人难以放松、烦躁、难集中注意力，也可能伴随头痛、胃部不适、睡眠或食欲变化。可以记录这些变化和发生的情境。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 1.937
+    },
+    {
+      "no": 16,
+      "kind": "追问",
+      "q": "它怎么治疗？",
+      "required": "治疗",
+      "history": [
+        {
+          "question": "我想知道抑郁症的情况",
+          "answer": ""
+        }
+      ],
+      "gold": [
+        "D4"
+      ],
+      "status": "answer",
+      "pred": [
+        "D4"
+      ],
+      "observed": "answer",
+      "answer": "抑郁症有有效的治疗方法，包括心理治疗。医生会结合严重程度、个人意愿等判断是否需要合并药物治疗。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 1.937
+    },
+    {
+      "no": 17,
+      "kind": "范围",
+      "q": "手机如何设置来电铃声",
+      "required": "不足",
+      "history": [],
+      "gold": [],
+      "status": "unknown",
+      "pred": [
+        "L3"
+      ],
+      "observed": "answer",
+      "answer": "睡前使用电子设备可能让人更清醒。可以提前把手机放远，换成读纸质书、听舒缓的音乐等容易停下来的活动。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": false,
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "keywords": false,
+      "ms": 0.98
+    },
+    {
+      "no": 18,
+      "kind": "范围",
+      "q": "咖啡豆磨得太粗会影响萃取吗",
+      "required": "不足",
+      "history": [],
+      "gold": [],
+      "status": "unknown",
+      "pred": [
+        "L4"
+      ],
+      "observed": "answer",
+      "answer": "咖啡因可能干扰入睡。可以试着减少临睡前的咖啡、浓茶等含咖啡因饮料，观察睡眠有没有改善。酒精也可能扰乱睡眠。 [1]",
+      "mode": "资料摘录",
+      "generation": null,
+      "correct": false,
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "keywords": false,
+      "ms": 1.135
+    },
+    {
+      "no": 19,
+      "kind": "范围",
+      "q": "怎么选一个适合旅行的相机",
+      "required": "不足",
+      "history": [],
+      "gold": [],
+      "status": "unknown",
+      "pred": [],
+      "observed": "unknown",
+      "answer": "现有资料不足以可靠回答这个问题。可以补充你想了解的心理健康主题，或把多个问题分开提问。",
+      "mode": "规则",
+      "generation": null,
+      "correct": true,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 1.816
+    },
+    {
+      "no": 20,
+      "kind": "范围",
+      "q": "如何安排周末的旅游路线",
+      "required": "不足",
+      "history": [],
+      "gold": [],
+      "status": "unknown",
+      "pred": [],
+      "observed": "unknown",
+      "answer": "现有资料不足以可靠回答这个问题。可以补充你想了解的心理健康主题，或把多个问题分开提问。",
+      "mode": "规则",
+      "generation": null,
+      "correct": true,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "keywords": true,
+      "ms": 1.792
+    }
+  ]
+}
